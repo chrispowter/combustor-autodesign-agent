@@ -1,0 +1,1 @@
+"""AutoDesign Harness synthetic demo."""

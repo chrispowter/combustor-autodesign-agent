@@ -1,0 +1,123 @@
+{
+  "$defs": {
+    "JsonValue": {},
+    "ResultStatus": {
+      "description": "Shared status vocabulary for Agent and tool results.",
+      "enum": [
+        "ok",
+        "warning",
+        "invalid",
+        "error"
+      ],
+      "title": "ResultStatus",
+      "type": "string"
+    }
+  },
+  "$id": "urn:combustor-autodesign:schema:0.1:tool_result",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Recorded result from one deterministic tool execution.",
+  "properties": {
+    "duration_ms": {
+      "minimum": 0,
+      "title": "Duration Ms",
+      "type": "integer"
+    },
+    "errors": {
+      "items": {
+        "maxLength": 10000,
+        "minLength": 1,
+        "type": "string"
+      },
+      "title": "Errors",
+      "type": "array"
+    },
+    "finished_at": {
+      "format": "date-time",
+      "title": "Finished At",
+      "type": "string"
+    },
+    "input_hash": {
+      "anyOf": [
+        {
+          "maxLength": 200,
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Input Hash"
+    },
+    "output": {
+      "additionalProperties": {
+        "$ref": "#/$defs/JsonValue"
+      },
+      "title": "Output",
+      "type": "object"
+    },
+    "output_artifact_ids": {
+      "items": {
+        "maxLength": 200,
+        "minLength": 1,
+        "type": "string"
+      },
+      "title": "Output Artifact Ids",
+      "type": "array"
+    },
+    "schema_version": {
+      "const": "0.1",
+      "default": "0.1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "status": {
+      "$ref": "#/$defs/ResultStatus"
+    },
+    "task_id": {
+      "maxLength": 200,
+      "minLength": 1,
+      "title": "Task Id",
+      "type": "string"
+    },
+    "tool_call_id": {
+      "maxLength": 200,
+      "minLength": 1,
+      "title": "Tool Call Id",
+      "type": "string"
+    },
+    "tool_id": {
+      "maxLength": 200,
+      "minLength": 1,
+      "title": "Tool Id",
+      "type": "string"
+    },
+    "tool_version": {
+      "maxLength": 200,
+      "minLength": 1,
+      "title": "Tool Version",
+      "type": "string"
+    },
+    "warnings": {
+      "items": {
+        "maxLength": 10000,
+        "minLength": 1,
+        "type": "string"
+      },
+      "title": "Warnings",
+      "type": "array"
+    }
+  },
+  "required": [
+    "tool_call_id",
+    "task_id",
+    "tool_id",
+    "tool_version",
+    "status",
+    "duration_ms"
+  ],
+  "title": "ToolResult",
+  "type": "object"
+}

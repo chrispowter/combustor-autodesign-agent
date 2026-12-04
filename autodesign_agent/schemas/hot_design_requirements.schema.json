@@ -1,0 +1,4409 @@
+{
+  "$defs": {
+    "AirNetwork": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "plenum-orifice-network-v1",
+          "default": "plenum-orifice-network-v1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "gas": {
+          "$ref": "#/$defs/NetworkGas"
+        },
+        "nodes": {
+          "items": {
+            "$ref": "#/$defs/Plenum"
+          },
+          "maxItems": 40,
+          "minItems": 2,
+          "title": "Nodes",
+          "type": "array"
+        },
+        "edges": {
+          "items": {
+            "$ref": "#/$defs/OrificeGroup"
+          },
+          "maxItems": 100,
+          "minItems": 1,
+          "title": "Edges",
+          "type": "array"
+        },
+        "assumptions": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Assumptions",
+          "type": "array"
+        }
+      },
+      "required": [
+        "gas",
+        "nodes",
+        "edges",
+        "assumptions"
+      ],
+      "title": "AirNetwork",
+      "type": "object"
+    },
+    "BasisEvidence": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "source",
+            "assumption",
+            "derived"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "reference": {
+          "minLength": 1,
+          "title": "Reference",
+          "type": "string"
+        },
+        "note": {
+          "minLength": 1,
+          "title": "Note",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "reference",
+        "note"
+      ],
+      "title": "BasisEvidence",
+      "type": "object"
+    },
+    "CalibrationPoint": {
+      "additionalProperties": false,
+      "properties": {
+        "point_id": {
+          "minLength": 1,
+          "title": "Point Id",
+          "type": "string"
+        },
+        "condition_id": {
+          "minLength": 1,
+          "title": "Condition Id",
+          "type": "string"
+        },
+        "role": {
+          "enum": [
+            "calibration",
+            "validation"
+          ],
+          "title": "Role",
+          "type": "string"
+        },
+        "pressure_drop_Pa": {
+          "exclusiveMinimum": 0,
+          "title": "Pressure Drop Pa",
+          "type": "number"
+        },
+        "pressure_uncertainty_Pa": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Pressure Uncertainty Pa"
+        },
+        "pressure_uncertainty_type": {
+          "default": "unspecified",
+          "enum": [
+            "absolute_bound",
+            "standard_uncertainty",
+            "expanded_uncertainty",
+            "unspecified"
+          ],
+          "title": "Pressure Uncertainty Type",
+          "type": "string"
+        },
+        "pressure_uncertainty_definition": {
+          "minLength": 1,
+          "title": "Pressure Uncertainty Definition",
+          "type": "string"
+        },
+        "values": {
+          "additionalProperties": {
+            "$ref": "#/$defs/MeasuredQuantity"
+          },
+          "minProperties": 1,
+          "propertyNames": {
+            "enum": [
+              "mass_flow_kg_s",
+              "velocity_m_s",
+              "d32_m",
+              "cone_angle_deg"
+            ]
+          },
+          "title": "Values",
+          "type": "object"
+        },
+        "source_reference": {
+          "minLength": 1,
+          "title": "Source Reference",
+          "type": "string"
+        }
+      },
+      "required": [
+        "point_id",
+        "condition_id",
+        "role",
+        "pressure_drop_Pa",
+        "pressure_uncertainty_Pa",
+        "pressure_uncertainty_definition",
+        "values",
+        "source_reference"
+      ],
+      "title": "CalibrationPoint",
+      "type": "object"
+    },
+    "CalibrationScope": {
+      "additionalProperties": false,
+      "properties": {
+        "fuel_id": {
+          "minLength": 1,
+          "title": "Fuel Id",
+          "type": "string"
+        },
+        "hardware_id": {
+          "minLength": 1,
+          "title": "Hardware Id",
+          "type": "string"
+        },
+        "pressure_axis": {
+          "enum": [
+            "fuel_supply_minus_chamber",
+            "atomizing_air_total_minus_chamber",
+            "atomizing_air_pressure_drop_unspecified_taps"
+          ],
+          "title": "Pressure Axis",
+          "type": "string"
+        },
+        "ambient_pressure_range_Pa": {
+          "anyOf": [
+            {
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "exclusiveMinimum": 0,
+                  "type": "number"
+                },
+                {
+                  "exclusiveMinimum": 0,
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Ambient Pressure Range Pa"
+        },
+        "ambient_temperature_range_K": {
+          "anyOf": [
+            {
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "exclusiveMinimum": 0,
+                  "type": "number"
+                },
+                {
+                  "exclusiveMinimum": 0,
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Ambient Temperature Range K"
+        },
+        "liquid_temperature_range_K": {
+          "anyOf": [
+            {
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "exclusiveMinimum": 0,
+                  "type": "number"
+                },
+                {
+                  "exclusiveMinimum": 0,
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Liquid Temperature Range K"
+        },
+        "fixed_conditions": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "title": "Fixed Conditions",
+          "type": "object"
+        },
+        "evidence": {
+          "minLength": 1,
+          "title": "Evidence",
+          "type": "string"
+        }
+      },
+      "required": [
+        "fuel_id",
+        "hardware_id",
+        "pressure_axis",
+        "ambient_pressure_range_Pa",
+        "ambient_temperature_range_K",
+        "liquid_temperature_range_K",
+        "evidence"
+      ],
+      "title": "CalibrationScope",
+      "type": "object"
+    },
+    "CoolantModel": {
+      "additionalProperties": false,
+      "description": "Measured/declared h(m) and plug flow past an isothermal cold surface.\n\nThe exponent and range are inputs, not universal combustor correlations.\nNo wall radiation is counted as heat added to this coolant stream.",
+      "properties": {
+        "reference_flow_kg_s": {
+          "exclusiveMinimum": 0,
+          "title": "Reference Flow Kg S",
+          "type": "number"
+        },
+        "reference_h_W_m2_K": {
+          "exclusiveMinimum": 0,
+          "title": "Reference H W M2 K",
+          "type": "number"
+        },
+        "flow_exponent": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Flow Exponent",
+          "type": "number"
+        },
+        "valid_flow_range_kg_s": {
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            }
+          ],
+          "title": "Valid Flow Range Kg S",
+          "type": "array"
+        },
+        "cp_J_kg_K": {
+          "exclusiveMinimum": 0,
+          "title": "Cp J Kg K",
+          "type": "number"
+        },
+        "evidence": {
+          "minLength": 1,
+          "title": "Evidence",
+          "type": "string"
+        }
+      },
+      "required": [
+        "reference_flow_kg_s",
+        "reference_h_W_m2_K",
+        "flow_exponent",
+        "valid_flow_range_kg_s",
+        "cp_J_kg_K",
+        "evidence"
+      ],
+      "title": "CoolantModel",
+      "type": "object"
+    },
+    "DiameterDistribution": {
+      "additionalProperties": false,
+      "description": "Discrete distribution avoids ambiguous D32-only or Rosin-Rammler inputs.",
+      "properties": {
+        "diameters_m": {
+          "items": {
+            "exclusiveMinimum": 0,
+            "type": "number"
+          },
+          "minItems": 2,
+          "title": "Diameters M",
+          "type": "array"
+        },
+        "fractions": {
+          "items": {
+            "minimum": 0,
+            "type": "number"
+          },
+          "minItems": 2,
+          "title": "Fractions",
+          "type": "array"
+        },
+        "basis": {
+          "enum": [
+            "number",
+            "mass"
+          ],
+          "title": "Basis",
+          "type": "string"
+        }
+      },
+      "required": [
+        "diameters_m",
+        "fractions",
+        "basis"
+      ],
+      "title": "DiameterDistribution",
+      "type": "object"
+    },
+    "DiluteSprayEnvelope": {
+      "additionalProperties": false,
+      "properties": {
+        "maximum_local_liquid_volume_fraction": {
+          "exclusiveMaximum": 1,
+          "exclusiveMinimum": 0,
+          "title": "Maximum Local Liquid Volume Fraction",
+          "type": "number"
+        },
+        "basis": {
+          "const": "parcel_weighted_volume_over_full_cell_v1",
+          "default": "parcel_weighted_volume_over_full_cell_v1",
+          "title": "Basis",
+          "type": "string"
+        },
+        "applicability_evidence": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Applicability Evidence",
+          "type": "array"
+        }
+      },
+      "required": [
+        "maximum_local_liquid_volume_fraction",
+        "applicability_evidence"
+      ],
+      "title": "DiluteSprayEnvelope",
+      "type": "object"
+    },
+    "DischargeCoefficient": {
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "exclusiveMinimum": 0,
+          "maximum": 1,
+          "title": "Value",
+          "type": "number"
+        },
+        "pressure_ratio_range": {
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            }
+          ],
+          "title": "Pressure Ratio Range",
+          "type": "array"
+        },
+        "reynolds_range": {
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            }
+          ],
+          "title": "Reynolds Range",
+          "type": "array"
+        },
+        "bidirectional": {
+          "title": "Bidirectional",
+          "type": "boolean"
+        },
+        "evidence": {
+          "minLength": 1,
+          "title": "Evidence",
+          "type": "string"
+        }
+      },
+      "required": [
+        "value",
+        "pressure_ratio_range",
+        "reynolds_range",
+        "bidirectional",
+        "evidence"
+      ],
+      "title": "DischargeCoefficient",
+      "type": "object"
+    },
+    "EndpointLimit": {
+      "additionalProperties": false,
+      "properties": {
+        "unit": {
+          "minLength": 1,
+          "title": "Unit",
+          "type": "string"
+        },
+        "minimum": {
+          "title": "Minimum",
+          "type": "number"
+        },
+        "maximum": {
+          "title": "Maximum",
+          "type": "number"
+        },
+        "absolute_uncertainty": {
+          "exclusiveMinimum": 0,
+          "title": "Absolute Uncertainty",
+          "type": "number"
+        },
+        "absolute_drift": {
+          "exclusiveMinimum": 0,
+          "title": "Absolute Drift",
+          "type": "number"
+        }
+      },
+      "required": [
+        "unit",
+        "minimum",
+        "maximum",
+        "absolute_uncertainty",
+        "absolute_drift"
+      ],
+      "title": "EndpointLimit",
+      "type": "object"
+    },
+    "EngineeringBasis": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "hot-engineering-basis-v1",
+          "default": "hot-engineering-basis-v1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "flow_domain": {
+          "const": "hot",
+          "default": "hot",
+          "title": "Flow Domain",
+          "type": "string"
+        },
+        "purpose": {
+          "enum": [
+            "harness_exercise",
+            "model_comparison",
+            "reference_comparison"
+          ],
+          "title": "Purpose",
+          "type": "string"
+        },
+        "inlet_station": {
+          "minLength": 1,
+          "title": "Inlet Station",
+          "type": "string"
+        },
+        "outlet_station": {
+          "minLength": 1,
+          "title": "Outlet Station",
+          "type": "string"
+        },
+        "provenance": {
+          "additionalProperties": {
+            "$ref": "#/$defs/BasisEvidence"
+          },
+          "minProperties": 1,
+          "title": "Provenance",
+          "type": "object"
+        },
+        "target_basis": {
+          "additionalProperties": {
+            "$ref": "#/$defs/TargetBasis"
+          },
+          "minProperties": 1,
+          "title": "Target Basis",
+          "type": "object"
+        },
+        "reference_air_fractions": {
+          "additionalProperties": {
+            "maximum": 1,
+            "minimum": 0,
+            "type": "number"
+          },
+          "title": "Reference Air Fractions",
+          "type": "object"
+        },
+        "model_air_fractions": {
+          "additionalProperties": {
+            "maximum": 1,
+            "minimum": 0,
+            "type": "number"
+          },
+          "minProperties": 1,
+          "title": "Model Air Fractions",
+          "type": "object"
+        },
+        "air_allocation_evidence": {
+          "$ref": "#/$defs/BasisEvidence"
+        },
+        "zones": {
+          "additionalProperties": {
+            "$ref": "#/$defs/ZoneBudget"
+          },
+          "title": "Zones",
+          "type": "object"
+        },
+        "heat_budget": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/HeatBudget"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "flow_scale": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/FlowScale"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "pressure_loss_budget": {
+          "additionalProperties": {
+            "maximum": 1,
+            "minimum": 0,
+            "type": "number"
+          },
+          "title": "Pressure Loss Budget",
+          "type": "object"
+        },
+        "pressure_budget_evidence": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/BasisEvidence"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "wall_design": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/WallDesignRequirement"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "network_design": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/NetworkDesignRequirement"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "purpose",
+        "inlet_station",
+        "outlet_station",
+        "provenance",
+        "target_basis",
+        "model_air_fractions",
+        "air_allocation_evidence"
+      ],
+      "title": "EngineeringBasis",
+      "type": "object"
+    },
+    "ExternalConvectionLayers": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "hot-external-convection-layers-v1",
+          "default": "hot-external-convection-layers-v1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "patch": {
+          "const": "wetted_walls",
+          "default": "wetted_walls",
+          "title": "Patch",
+          "type": "string"
+        },
+        "coolant_temperature_K": {
+          "exclusiveMinimum": 0,
+          "title": "Coolant Temperature K",
+          "type": "number"
+        },
+        "external_h_W_m2_K": {
+          "exclusiveMinimum": 0,
+          "title": "External H W M2 K",
+          "type": "number"
+        },
+        "cooling_basis": {
+          "enum": [
+            "measurement",
+            "correlation",
+            "design_assumption"
+          ],
+          "title": "Cooling Basis",
+          "type": "string"
+        },
+        "cooling_evidence": {
+          "minLength": 1,
+          "title": "Cooling Evidence",
+          "type": "string"
+        },
+        "layers_gas_to_coolant": {
+          "items": {
+            "$ref": "#/$defs/ThermalLayer"
+          },
+          "maxItems": 10,
+          "minItems": 1,
+          "title": "Layers Gas To Coolant",
+          "type": "array"
+        },
+        "geometry_evidence": {
+          "minLength": 1,
+          "title": "Geometry Evidence",
+          "type": "string"
+        }
+      },
+      "required": [
+        "coolant_temperature_K",
+        "external_h_W_m2_K",
+        "cooling_basis",
+        "cooling_evidence",
+        "layers_gas_to_coolant",
+        "geometry_evidence"
+      ],
+      "title": "ExternalConvectionLayers",
+      "type": "object"
+    },
+    "FixedSupplyPressure": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "fixed_absolute_supply_pressure",
+          "default": "fixed_absolute_supply_pressure",
+          "title": "Kind",
+          "type": "string"
+        },
+        "pressure_Pa": {
+          "exclusiveMinimum": 0,
+          "title": "Pressure Pa",
+          "type": "number"
+        },
+        "absolute_uncertainty_Pa": {
+          "minimum": 0,
+          "title": "Absolute Uncertainty Pa",
+          "type": "number"
+        },
+        "evidence": {
+          "minLength": 1,
+          "title": "Evidence",
+          "type": "string"
+        }
+      },
+      "required": [
+        "pressure_Pa",
+        "absolute_uncertainty_Pa",
+        "evidence"
+      ],
+      "title": "FixedSupplyPressure",
+      "type": "object"
+    },
+    "FlowScale": {
+      "additionalProperties": false,
+      "properties": {
+        "area_full_m2": {
+          "exclusiveMinimum": 0,
+          "title": "Area Full M2",
+          "type": "number"
+        },
+        "length_m": {
+          "exclusiveMinimum": 0,
+          "title": "Length M",
+          "type": "number"
+        },
+        "length_parameter": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Length Parameter"
+        },
+        "evidence": {
+          "$ref": "#/$defs/BasisEvidence"
+        }
+      },
+      "required": [
+        "area_full_m2",
+        "length_m",
+        "evidence"
+      ],
+      "title": "FlowScale",
+      "type": "object"
+    },
+    "FuelDefinition": {
+      "additionalProperties": false,
+      "properties": {
+        "fuel_id": {
+          "minLength": 1,
+          "title": "Fuel Id",
+          "type": "string"
+        },
+        "liquid_species": {
+          "minLength": 1,
+          "title": "Liquid Species",
+          "type": "string"
+        },
+        "gas_species": {
+          "minLength": 1,
+          "title": "Gas Species",
+          "type": "string"
+        },
+        "mechanism_id": {
+          "minLength": 1,
+          "title": "Mechanism Id",
+          "type": "string"
+        },
+        "chemistry_file": {
+          "minLength": 1,
+          "title": "Chemistry File",
+          "type": "string"
+        },
+        "thermo_file": {
+          "minLength": 1,
+          "title": "Thermo File",
+          "type": "string"
+        },
+        "transport_file": {
+          "minLength": 1,
+          "title": "Transport File",
+          "type": "string"
+        },
+        "liquid_properties_file": {
+          "minLength": 1,
+          "title": "Liquid Properties File",
+          "type": "string"
+        },
+        "lower_heating_value_J_kg": {
+          "exclusiveMinimum": 0,
+          "title": "Lower Heating Value J Kg",
+          "type": "number"
+        },
+        "elemental_mass_fractions": {
+          "additionalProperties": {
+            "minimum": 0,
+            "type": "number"
+          },
+          "minProperties": 1,
+          "title": "Elemental Mass Fractions",
+          "type": "object"
+        },
+        "temperature_range_K": {
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            }
+          ],
+          "title": "Temperature Range K",
+          "type": "array"
+        },
+        "pressure_range_Pa": {
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            }
+          ],
+          "title": "Pressure Range Pa",
+          "type": "array"
+        },
+        "thermo_reference_pressure_Pa": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Thermo Reference Pressure Pa"
+        },
+        "applicability_evidence": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Applicability Evidence",
+          "type": "array"
+        }
+      },
+      "required": [
+        "fuel_id",
+        "liquid_species",
+        "gas_species",
+        "mechanism_id",
+        "chemistry_file",
+        "thermo_file",
+        "transport_file",
+        "liquid_properties_file",
+        "lower_heating_value_J_kg",
+        "elemental_mass_fractions",
+        "temperature_range_K",
+        "pressure_range_Pa",
+        "applicability_evidence"
+      ],
+      "title": "FuelDefinition",
+      "type": "object"
+    },
+    "GasRadiation": {
+      "additionalProperties": false,
+      "description": "Effective flame radiation, NASA TM X-2711 Eq. 3 (PDF p. 9).\n\nEmissivity is a supplied measurement/model input, not a soot prediction.\nAbsorptivity = min(1, emissivity * (T_gas/T_wall)**1.5).\nThis empirical relation is distinct from a gray-reservoir exchange factor.",
+      "properties": {
+        "model": {
+          "const": "emissivity_absorptivity_1p5",
+          "default": "emissivity_absorptivity_1p5",
+          "title": "Model",
+          "type": "string"
+        },
+        "flame_emissivity": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Flame Emissivity",
+          "type": "number"
+        },
+        "wall_emissivity": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Wall Emissivity",
+          "type": "number"
+        },
+        "evidence": {
+          "minLength": 1,
+          "title": "Evidence",
+          "type": "string"
+        }
+      },
+      "required": [
+        "flame_emissivity",
+        "wall_emissivity",
+        "evidence"
+      ],
+      "title": "GasRadiation",
+      "type": "object"
+    },
+    "GeometryImport": {
+      "additionalProperties": false,
+      "properties": {
+        "source_artifact_id": {
+          "minLength": 1,
+          "title": "Source Artifact Id",
+          "type": "string"
+        },
+        "revision": {
+          "minLength": 1,
+          "title": "Revision",
+          "type": "string"
+        },
+        "geometry_file": {
+          "minLength": 1,
+          "title": "Geometry File",
+          "type": "string"
+        },
+        "unit": {
+          "enum": [
+            "m",
+            "mm"
+          ],
+          "title": "Unit",
+          "type": "string"
+        },
+        "configuration": {
+          "const": "annular_sector",
+          "default": "annular_sector",
+          "title": "Configuration",
+          "type": "string"
+        },
+        "sector_count": {
+          "minimum": 1,
+          "title": "Sector Count",
+          "type": "integer"
+        },
+        "parameter_values": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "title": "Parameter Values",
+          "type": "object"
+        },
+        "feature_ids": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Feature Ids",
+          "type": "array"
+        },
+        "annular_blueprint_file": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Annular Blueprint File"
+        },
+        "parameter_paths": {
+          "additionalProperties": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Parameter Paths",
+          "type": "object"
+        },
+        "geometry_evidence_file": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Geometry Evidence File"
+        }
+      },
+      "required": [
+        "source_artifact_id",
+        "revision",
+        "geometry_file",
+        "unit",
+        "sector_count",
+        "parameter_values",
+        "feature_ids"
+      ],
+      "title": "GeometryImport",
+      "type": "object"
+    },
+    "GreyP1": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "hot-grey-p1-v1",
+          "default": "hot-grey-p1-v1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "absorption_m_inv": {
+          "exclusiveMinimum": 0,
+          "title": "Absorption M Inv",
+          "type": "number"
+        },
+        "temperature_range_K": {
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            }
+          ],
+          "title": "Temperature Range K",
+          "type": "array"
+        },
+        "pressure_range_Pa": {
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            }
+          ],
+          "title": "Pressure Range Pa",
+          "type": "array"
+        },
+        "coefficient_basis": {
+          "enum": [
+            "measurement",
+            "correlation",
+            "design_assumption"
+          ],
+          "title": "Coefficient Basis",
+          "type": "string"
+        },
+        "coefficient_evidence": {
+          "minLength": 1,
+          "title": "Coefficient Evidence",
+          "type": "string"
+        },
+        "wall_emissivity": {
+          "exclusiveMinimum": 0,
+          "maximum": 1,
+          "title": "Wall Emissivity",
+          "type": "number"
+        },
+        "wall_emissivity_evidence": {
+          "minLength": 1,
+          "title": "Wall Emissivity Evidence",
+          "type": "string"
+        },
+        "inlet_radiation_temperature_K": {
+          "exclusiveMinimum": 0,
+          "title": "Inlet Radiation Temperature K",
+          "type": "number"
+        },
+        "outlet_radiation_temperature_K": {
+          "exclusiveMinimum": 0,
+          "title": "Outlet Radiation Temperature K",
+          "type": "number"
+        },
+        "boundary_evidence": {
+          "minLength": 1,
+          "title": "Boundary Evidence",
+          "type": "string"
+        }
+      },
+      "required": [
+        "absorption_m_inv",
+        "temperature_range_K",
+        "pressure_range_Pa",
+        "coefficient_basis",
+        "coefficient_evidence",
+        "wall_emissivity",
+        "wall_emissivity_evidence",
+        "inlet_radiation_temperature_K",
+        "outlet_radiation_temperature_K",
+        "boundary_evidence"
+      ],
+      "title": "GreyP1",
+      "type": "object"
+    },
+    "HeatBudget": {
+      "additionalProperties": false,
+      "properties": {
+        "reference_temperature_K": {
+          "exclusiveMinimum": 0,
+          "title": "Reference Temperature K",
+          "type": "number"
+        },
+        "air_cp_J_kg_K": {
+          "exclusiveMinimum": 0,
+          "title": "Air Cp J Kg K",
+          "type": "number"
+        },
+        "liquid_cp_J_kg_K": {
+          "exclusiveMinimum": 0,
+          "title": "Liquid Cp J Kg K",
+          "type": "number"
+        },
+        "product_cp_range_J_kg_K": {
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            }
+          ],
+          "title": "Product Cp Range J Kg K",
+          "type": "array"
+        },
+        "assumed_efficiency": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Assumed Efficiency",
+          "type": "number"
+        },
+        "wall_loss_fraction_of_fuel_power": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Wall Loss Fraction Of Fuel Power",
+          "type": "number"
+        },
+        "evidence": {
+          "$ref": "#/$defs/BasisEvidence"
+        }
+      },
+      "required": [
+        "reference_temperature_K",
+        "air_cp_J_kg_K",
+        "liquid_cp_J_kg_K",
+        "product_cp_range_J_kg_K",
+        "assumed_efficiency",
+        "wall_loss_fraction_of_fuel_power",
+        "evidence"
+      ],
+      "title": "HeatBudget",
+      "type": "object"
+    },
+    "HotRunPlan": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "hot-run-plan-v1",
+          "default": "hot-run-plan-v1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "flow_domain": {
+          "const": "hot",
+          "default": "hot",
+          "title": "Flow Domain",
+          "type": "string"
+        },
+        "nonreacting_end_s": {
+          "exclusiveMinimum": 0,
+          "title": "Nonreacting End S",
+          "type": "number"
+        },
+        "evaporation_end_s": {
+          "exclusiveMinimum": 0,
+          "title": "Evaporation End S",
+          "type": "number"
+        },
+        "ignition_end_s": {
+          "exclusiveMinimum": 0,
+          "title": "Ignition End S",
+          "type": "number"
+        },
+        "development_end_s": {
+          "exclusiveMinimum": 0,
+          "title": "Development End S",
+          "type": "number"
+        },
+        "end_time_s": {
+          "exclusiveMinimum": 0,
+          "title": "End Time S",
+          "type": "number"
+        },
+        "ignition_energy_J": {
+          "exclusiveMinimum": 0,
+          "title": "Ignition Energy J",
+          "type": "number"
+        },
+        "ignition_region": {
+          "minLength": 1,
+          "title": "Ignition Region",
+          "type": "string"
+        },
+        "max_wall_seconds": {
+          "exclusiveMinimum": 0,
+          "title": "Max Wall Seconds",
+          "type": "number"
+        },
+        "max_steps": {
+          "exclusiveMinimum": 0,
+          "title": "Max Steps",
+          "type": "integer"
+        },
+        "initial_delta_t_s": {
+          "exclusiveMinimum": 0,
+          "title": "Initial Delta T S",
+          "type": "number"
+        },
+        "min_delta_t_s": {
+          "exclusiveMinimum": 0,
+          "title": "Min Delta T S",
+          "type": "number"
+        },
+        "max_delta_t_s": {
+          "exclusiveMinimum": 0,
+          "title": "Max Delta T S",
+          "type": "number"
+        },
+        "max_courant": {
+          "exclusiveMinimum": 0,
+          "title": "Max Courant",
+          "type": "number"
+        },
+        "courant_control_target": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Courant Control Target"
+        },
+        "sample_interval_s": {
+          "exclusiveMinimum": 0,
+          "title": "Sample Interval S",
+          "type": "number"
+        },
+        "retained_field_times": {
+          "default": 0,
+          "maximum": 1000,
+          "minimum": 0,
+          "title": "Retained Field Times",
+          "type": "integer"
+        },
+        "cost_pilot_steps": {
+          "anyOf": [
+            {
+              "minimum": 2,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Cost Pilot Steps"
+        },
+        "minimum_sample_duration_s": {
+          "exclusiveMinimum": 0,
+          "title": "Minimum Sample Duration S",
+          "type": "number"
+        },
+        "block_duration_s": {
+          "exclusiveMinimum": 0,
+          "title": "Block Duration S",
+          "type": "number"
+        },
+        "min_blocks": {
+          "minimum": 4,
+          "title": "Min Blocks",
+          "type": "integer"
+        },
+        "minimum_heat_release_W": {
+          "exclusiveMinimum": 0,
+          "title": "Minimum Heat Release W",
+          "type": "number"
+        },
+        "mass_relative_tolerance": {
+          "exclusiveMinimum": 0,
+          "title": "Mass Relative Tolerance",
+          "type": "number"
+        },
+        "element_relative_tolerance": {
+          "exclusiveMinimum": 0,
+          "title": "Element Relative Tolerance",
+          "type": "number"
+        },
+        "energy_relative_tolerance": {
+          "exclusiveMinimum": 0,
+          "title": "Energy Relative Tolerance",
+          "type": "number"
+        },
+        "metric_tolerances": {
+          "additionalProperties": {
+            "$ref": "#/$defs/MetricTolerance"
+          },
+          "minProperties": 1,
+          "title": "Metric Tolerances",
+          "type": "object"
+        }
+      },
+      "required": [
+        "nonreacting_end_s",
+        "evaporation_end_s",
+        "ignition_end_s",
+        "development_end_s",
+        "end_time_s",
+        "ignition_energy_J",
+        "ignition_region",
+        "max_wall_seconds",
+        "max_steps",
+        "initial_delta_t_s",
+        "min_delta_t_s",
+        "max_delta_t_s",
+        "max_courant",
+        "sample_interval_s",
+        "minimum_sample_duration_s",
+        "block_duration_s",
+        "min_blocks",
+        "minimum_heat_release_W",
+        "mass_relative_tolerance",
+        "element_relative_tolerance",
+        "energy_relative_tolerance",
+        "metric_tolerances"
+      ],
+      "title": "HotRunPlan",
+      "type": "object"
+    },
+    "IgnitionPulse": {
+      "additionalProperties": false,
+      "properties": {
+        "start_s": {
+          "exclusiveMinimum": 0,
+          "title": "Start S",
+          "type": "number"
+        },
+        "end_s": {
+          "exclusiveMinimum": 0,
+          "title": "End S",
+          "type": "number"
+        },
+        "energy_J": {
+          "description": "Thermal energy deposited in gas in the existing ignition cellSet; not electrical discharge energy.",
+          "exclusiveMinimum": 0,
+          "title": "Energy J",
+          "type": "number"
+        }
+      },
+      "required": [
+        "start_s",
+        "end_s",
+        "energy_J"
+      ],
+      "title": "IgnitionPulse",
+      "type": "object"
+    },
+    "Injector": {
+      "additionalProperties": false,
+      "properties": {
+        "injector_id": {
+          "minLength": 1,
+          "title": "Injector Id",
+          "type": "string"
+        },
+        "geometry_feature_id": {
+          "minLength": 1,
+          "title": "Geometry Feature Id",
+          "type": "string"
+        },
+        "position_m": {
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Position M",
+          "type": "array"
+        },
+        "direction": {
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Direction",
+          "type": "array"
+        },
+        "mass_fraction": {
+          "exclusiveMinimum": 0,
+          "title": "Mass Fraction",
+          "type": "number"
+        },
+        "velocity_m_s": {
+          "exclusiveMinimum": 0,
+          "title": "Velocity M S",
+          "type": "number"
+        },
+        "temperature_K": {
+          "exclusiveMinimum": 0,
+          "title": "Temperature K",
+          "type": "number"
+        },
+        "cone_half_angle_deg": {
+          "exclusiveMaximum": 90,
+          "minimum": 0,
+          "title": "Cone Half Angle Deg",
+          "type": "number"
+        },
+        "parcels_per_second": {
+          "exclusiveMinimum": 0,
+          "title": "Parcels Per Second",
+          "type": "number"
+        },
+        "outer_diameter_m": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Outer Diameter M"
+        },
+        "inner_diameter_m": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Inner Diameter M",
+          "type": "number"
+        },
+        "axial_offset_from_nozzle_m": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Axial Offset From Nozzle M"
+        },
+        "distribution": {
+          "$ref": "#/$defs/DiameterDistribution"
+        }
+      },
+      "required": [
+        "injector_id",
+        "geometry_feature_id",
+        "position_m",
+        "direction",
+        "mass_fraction",
+        "velocity_m_s",
+        "temperature_K",
+        "cone_half_angle_deg",
+        "parcels_per_second",
+        "distribution"
+      ],
+      "title": "Injector",
+      "type": "object"
+    },
+    "InjectorCalibration": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "injector-pressure-calibration-v1",
+          "default": "injector-pressure-calibration-v1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "calibration_id": {
+          "minLength": 1,
+          "title": "Calibration Id",
+          "type": "string"
+        },
+        "evidence_kind": {
+          "enum": [
+            "measurement",
+            "setpoint",
+            "model_prediction",
+            "synthetic"
+          ],
+          "title": "Evidence Kind",
+          "type": "string"
+        },
+        "scope": {
+          "$ref": "#/$defs/CalibrationScope"
+        },
+        "basis": {
+          "$ref": "#/$defs/MeasurementBasis"
+        },
+        "points": {
+          "items": {
+            "$ref": "#/$defs/CalibrationPoint"
+          },
+          "minItems": 3,
+          "title": "Points",
+          "type": "array"
+        },
+        "policies": {
+          "additionalProperties": {
+            "$ref": "#/$defs/ObservablePolicy"
+          },
+          "minProperties": 1,
+          "propertyNames": {
+            "enum": [
+              "mass_flow_kg_s",
+              "velocity_m_s",
+              "d32_m",
+              "cone_angle_deg"
+            ]
+          },
+          "title": "Policies",
+          "type": "object"
+        },
+        "limitations": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Limitations",
+          "type": "array"
+        }
+      },
+      "required": [
+        "calibration_id",
+        "evidence_kind",
+        "scope",
+        "basis",
+        "points",
+        "policies",
+        "limitations"
+      ],
+      "title": "InjectorCalibration",
+      "type": "object"
+    },
+    "InjectorCalibrationBinding": {
+      "additionalProperties": false,
+      "properties": {
+        "injector_id": {
+          "minLength": 1,
+          "title": "Injector Id",
+          "type": "string"
+        },
+        "geometry_feature_id": {
+          "minLength": 1,
+          "title": "Geometry Feature Id",
+          "type": "string"
+        },
+        "hardware_id": {
+          "minLength": 1,
+          "title": "Hardware Id",
+          "type": "string"
+        },
+        "calibration": {
+          "$ref": "#/$defs/InjectorCalibration"
+        },
+        "pressure_axis": {
+          "enum": [
+            "fuel_supply_minus_chamber",
+            "atomizing_air_total_minus_chamber",
+            "atomizing_air_pressure_drop_unspecified_taps"
+          ],
+          "title": "Pressure Axis",
+          "type": "string"
+        },
+        "pressure_drop_Pa": {
+          "exclusiveMinimum": 0,
+          "title": "Pressure Drop Pa",
+          "type": "number"
+        },
+        "pressure_uncertainty_Pa": {
+          "minimum": 0,
+          "title": "Pressure Uncertainty Pa",
+          "type": "number"
+        },
+        "ambient_pressure_Pa": {
+          "exclusiveMinimum": 0,
+          "title": "Ambient Pressure Pa",
+          "type": "number"
+        },
+        "ambient_temperature_K": {
+          "exclusiveMinimum": 0,
+          "title": "Ambient Temperature K",
+          "type": "number"
+        },
+        "supply_control": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/FixedSupplyPressure"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "fixed_conditions": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "title": "Fixed Conditions",
+          "type": "object"
+        },
+        "maximum_boundary_deviation": {
+          "additionalProperties": {
+            "exclusiveMinimum": 0,
+            "type": "number"
+          },
+          "minProperties": 1,
+          "propertyNames": {
+            "enum": [
+              "mass_flow_kg_s",
+              "velocity_m_s",
+              "d32_m",
+              "cone_angle_deg"
+            ]
+          },
+          "title": "Maximum Boundary Deviation",
+          "type": "object"
+        },
+        "evidence": {
+          "minLength": 1,
+          "title": "Evidence",
+          "type": "string"
+        }
+      },
+      "required": [
+        "injector_id",
+        "geometry_feature_id",
+        "hardware_id",
+        "calibration",
+        "pressure_axis",
+        "pressure_drop_Pa",
+        "pressure_uncertainty_Pa",
+        "ambient_pressure_Pa",
+        "ambient_temperature_K",
+        "maximum_boundary_deviation",
+        "evidence"
+      ],
+      "title": "InjectorCalibrationBinding",
+      "type": "object"
+    },
+    "KineticEnvelope": {
+      "additionalProperties": false,
+      "description": "Local reacting-state range, not an experiment's initial temperature range.",
+      "properties": {
+        "temperature_range_K": {
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            }
+          ],
+          "title": "Temperature Range K",
+          "type": "array"
+        },
+        "pressure_range_Pa": {
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            }
+          ],
+          "title": "Pressure Range Pa",
+          "type": "array"
+        },
+        "basis": {
+          "const": "local_gas_static_state",
+          "default": "local_gas_static_state",
+          "title": "Basis",
+          "type": "string"
+        },
+        "evidence": {
+          "minLength": 1,
+          "title": "Evidence",
+          "type": "string"
+        }
+      },
+      "required": [
+        "temperature_range_K",
+        "pressure_range_Pa",
+        "evidence"
+      ],
+      "title": "KineticEnvelope",
+      "type": "object"
+    },
+    "MaterialManufacturingCondition": {
+      "additionalProperties": false,
+      "properties": {
+        "condition": {
+          "minLength": 1,
+          "title": "Condition",
+          "type": "string"
+        },
+        "evidence": {
+          "$ref": "#/$defs/BasisEvidence"
+        }
+      },
+      "required": [
+        "condition",
+        "evidence"
+      ],
+      "title": "MaterialManufacturingCondition",
+      "type": "object"
+    },
+    "MaterialServiceConditions": {
+      "additionalProperties": false,
+      "description": "Declared conditions and source links, not independent or joint allowables.",
+      "properties": {
+        "layer_index": {
+          "minimum": 0,
+          "title": "Layer Index",
+          "type": "integer"
+        },
+        "material": {
+          "minLength": 1,
+          "title": "Material",
+          "type": "string"
+        },
+        "temperature": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/MaterialTemperatureCondition"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "stress": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/MaterialStressCondition"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "time": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/MaterialTimeCondition"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "manufacturing": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/MaterialManufacturingCondition"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "layer_index",
+        "material"
+      ],
+      "title": "MaterialServiceConditions",
+      "type": "object"
+    },
+    "MaterialStressCondition": {
+      "additionalProperties": false,
+      "properties": {
+        "value_Pa": {
+          "title": "Value Pa",
+          "type": "number"
+        },
+        "definition": {
+          "minLength": 1,
+          "title": "Definition",
+          "type": "string"
+        },
+        "evidence": {
+          "$ref": "#/$defs/BasisEvidence"
+        }
+      },
+      "required": [
+        "value_Pa",
+        "definition",
+        "evidence"
+      ],
+      "title": "MaterialStressCondition",
+      "type": "object"
+    },
+    "MaterialTemperatureCondition": {
+      "additionalProperties": false,
+      "properties": {
+        "range_K": {
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            }
+          ],
+          "title": "Range K",
+          "type": "array"
+        },
+        "definition": {
+          "minLength": 1,
+          "title": "Definition",
+          "type": "string"
+        },
+        "evidence": {
+          "$ref": "#/$defs/BasisEvidence"
+        }
+      },
+      "required": [
+        "range_K",
+        "definition",
+        "evidence"
+      ],
+      "title": "MaterialTemperatureCondition",
+      "type": "object"
+    },
+    "MaterialTimeCondition": {
+      "additionalProperties": false,
+      "properties": {
+        "duration_s": {
+          "minimum": 0,
+          "title": "Duration S",
+          "type": "number"
+        },
+        "history": {
+          "minLength": 1,
+          "title": "History",
+          "type": "string"
+        },
+        "evidence": {
+          "$ref": "#/$defs/BasisEvidence"
+        }
+      },
+      "required": [
+        "duration_s",
+        "history",
+        "evidence"
+      ],
+      "title": "MaterialTimeCondition",
+      "type": "object"
+    },
+    "MeasuredQuantity": {
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "exclusiveMinimum": 0,
+          "title": "Value",
+          "type": "number"
+        },
+        "uncertainty": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Uncertainty"
+        },
+        "uncertainty_definition": {
+          "minLength": 1,
+          "title": "Uncertainty Definition",
+          "type": "string"
+        },
+        "uncertainty_type": {
+          "default": "unspecified",
+          "enum": [
+            "absolute_bound",
+            "standard_uncertainty",
+            "expanded_uncertainty",
+            "unspecified"
+          ],
+          "title": "Uncertainty Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "value",
+        "uncertainty",
+        "uncertainty_definition"
+      ],
+      "title": "MeasuredQuantity",
+      "type": "object"
+    },
+    "MeasurementBasis": {
+      "additionalProperties": false,
+      "properties": {
+        "plane_distance_from_nozzle_m": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Plane Distance From Nozzle M"
+        },
+        "spatial_scope": {
+          "enum": [
+            "whole_spray",
+            "local_point",
+            "local_traverse",
+            "unspecified"
+          ],
+          "title": "Spatial Scope",
+          "type": "string"
+        },
+        "mass_flow_basis": {
+          "default": "unspecified",
+          "enum": [
+            "nozzle_throughput",
+            "spray_plane_flux",
+            "unspecified"
+          ],
+          "title": "Mass Flow Basis",
+          "type": "string"
+        },
+        "velocity_weighting": {
+          "enum": [
+            "mass_flux",
+            "number_flux",
+            "area",
+            "event_count",
+            "not_measured"
+          ],
+          "title": "Velocity Weighting",
+          "type": "string"
+        },
+        "size_population": {
+          "enum": [
+            "number_flux",
+            "mass_flux",
+            "event_count",
+            "number_concentration",
+            "not_measured",
+            "unspecified"
+          ],
+          "title": "Size Population",
+          "type": "string"
+        },
+        "cone_angle_convention": {
+          "enum": [
+            "half_angle",
+            "full_angle",
+            "not_measured"
+          ],
+          "title": "Cone Angle Convention",
+          "type": "string"
+        },
+        "diagnostic_method": {
+          "minLength": 1,
+          "title": "Diagnostic Method",
+          "type": "string"
+        },
+        "evidence": {
+          "minLength": 1,
+          "title": "Evidence",
+          "type": "string"
+        }
+      },
+      "required": [
+        "plane_distance_from_nozzle_m",
+        "spatial_scope",
+        "velocity_weighting",
+        "size_population",
+        "cone_angle_convention",
+        "diagnostic_method",
+        "evidence"
+      ],
+      "title": "MeasurementBasis",
+      "type": "object"
+    },
+    "MetricTolerance": {
+      "additionalProperties": false,
+      "properties": {
+        "unit": {
+          "minLength": 1,
+          "title": "Unit",
+          "type": "string"
+        },
+        "absolute_uncertainty": {
+          "exclusiveMinimum": 0,
+          "title": "Absolute Uncertainty",
+          "type": "number"
+        },
+        "absolute_drift": {
+          "exclusiveMinimum": 0,
+          "title": "Absolute Drift",
+          "type": "number"
+        }
+      },
+      "required": [
+        "unit",
+        "absolute_uncertainty",
+        "absolute_drift"
+      ],
+      "title": "MetricTolerance",
+      "type": "object"
+    },
+    "ModelCapabilityRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "hot-model-capability-v1",
+          "default": "hot-model-capability-v1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "purpose": {
+          "enum": [
+            "exploratory",
+            "validated_prediction"
+          ],
+          "title": "Purpose",
+          "type": "string"
+        },
+        "fuel_delivery": {
+          "enum": [
+            "single_component_liquid",
+            "multicomponent_liquid",
+            "gaseous"
+          ],
+          "title": "Fuel Delivery",
+          "type": "string"
+        },
+        "organization": {
+          "enum": [
+            "nonpremixed_spray",
+            "premixed",
+            "micromix",
+            "staged_spray"
+          ],
+          "title": "Organization",
+          "type": "string"
+        },
+        "requested_outputs": {
+          "additionalProperties": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Requested Outputs",
+          "type": "object"
+        },
+        "kinetic_envelope": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/KineticEnvelope"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "dilute_spray_envelope": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DiluteSprayEnvelope"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "validation_studies": {
+          "items": {
+            "$ref": "#/$defs/ValidationStudy"
+          },
+          "title": "Validation Studies",
+          "type": "array"
+        }
+      },
+      "required": [
+        "purpose",
+        "fuel_delivery",
+        "organization"
+      ],
+      "title": "ModelCapabilityRequest",
+      "type": "object"
+    },
+    "ModelSelection": {
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "else": {
+            "properties": {
+              "reitz_khrt": {
+                "type": "null"
+              }
+            }
+          },
+          "if": {
+            "properties": {
+              "breakup": {
+                "const": "ReitzKHRT"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "reitz_khrt": {
+                "type": "object"
+              }
+            },
+            "required": [
+              "reitz_khrt"
+            ]
+          }
+        }
+      ],
+      "properties": {
+        "solver": {
+          "const": "sprayFoam",
+          "default": "sprayFoam",
+          "title": "Solver",
+          "type": "string"
+        },
+        "distribution": {
+          "const": "OpenCFD",
+          "default": "OpenCFD",
+          "title": "Distribution",
+          "type": "string"
+        },
+        "version": {
+          "const": "2312",
+          "default": "2312",
+          "title": "Version",
+          "type": "string"
+        },
+        "turbulence": {
+          "const": "kOmegaSST",
+          "default": "kOmegaSST",
+          "title": "Turbulence",
+          "type": "string"
+        },
+        "combustion": {
+          "const": "PaSR",
+          "default": "PaSR",
+          "title": "Combustion",
+          "type": "string"
+        },
+        "thermodynamics": {
+          "default": "janaf",
+          "enum": [
+            "janaf",
+            "piecewiseJanaf"
+          ],
+          "title": "Thermodynamics",
+          "type": "string"
+        },
+        "wall": {
+          "default": "adiabatic",
+          "enum": [
+            "adiabatic",
+            "external_convection_layers"
+          ],
+          "title": "Wall",
+          "type": "string"
+        },
+        "radiation": {
+          "default": "none",
+          "enum": [
+            "none",
+            "grey_P1"
+          ],
+          "title": "Radiation",
+          "type": "string"
+        },
+        "atomization": {
+          "const": "prescribed_distribution",
+          "default": "prescribed_distribution",
+          "title": "Atomization",
+          "type": "string"
+        },
+        "breakup": {
+          "minLength": 1,
+          "title": "Breakup",
+          "type": "string"
+        },
+        "reitz_khrt": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ReitzKHRTCoefficients"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "wall_interaction": {
+          "minLength": 1,
+          "title": "Wall Interaction",
+          "type": "string"
+        },
+        "parcel_energy_transfer": {
+          "default": "native_v2312",
+          "enum": [
+            "native_v2312",
+            "finite_enthalpy_impulse"
+          ],
+          "title": "Parcel Energy Transfer",
+          "type": "string"
+        },
+        "pending_injection_basis": {
+          "default": "volume",
+          "enum": [
+            "volume",
+            "mass"
+          ],
+          "title": "Pending Injection Basis",
+          "type": "string"
+        },
+        "energy_basis": {
+          "enum": [
+            "total_with_formation",
+            "sensible_with_chemical_source"
+          ],
+          "title": "Energy Basis",
+          "type": "string"
+        },
+        "model_recipe_id": {
+          "minLength": 1,
+          "title": "Model Recipe Id",
+          "type": "string"
+        },
+        "limitations": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Limitations",
+          "type": "array"
+        }
+      },
+      "required": [
+        "breakup",
+        "wall_interaction",
+        "energy_basis",
+        "model_recipe_id",
+        "limitations"
+      ],
+      "title": "ModelSelection",
+      "type": "object"
+    },
+    "NetworkDesignRequirement": {
+      "additionalProperties": false,
+      "properties": {
+        "network": {
+          "$ref": "#/$defs/AirNetwork"
+        },
+        "model_extent": {
+          "enum": [
+            "full_annulus",
+            "periodic_sector"
+          ],
+          "title": "Model Extent",
+          "type": "string"
+        },
+        "inlet_node": {
+          "minLength": 1,
+          "title": "Inlet Node",
+          "type": "string"
+        },
+        "air_branches": {
+          "additionalProperties": {
+            "items": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "minProperties": 1,
+          "title": "Air Branches",
+          "type": "object"
+        },
+        "maximum_supply_relative_error": {
+          "exclusiveMaximum": 1,
+          "exclusiveMinimum": 0,
+          "title": "Maximum Supply Relative Error",
+          "type": "number"
+        },
+        "maximum_branch_fraction_error": {
+          "exclusiveMaximum": 1,
+          "exclusiveMinimum": 0,
+          "title": "Maximum Branch Fraction Error",
+          "type": "number"
+        },
+        "hole_diameter_parameters": {
+          "additionalProperties": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Hole Diameter Parameters",
+          "type": "object"
+        },
+        "hole_counts": {
+          "additionalProperties": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "title": "Hole Counts",
+          "type": "object"
+        },
+        "feedback_surface_ids": {
+          "additionalProperties": {
+            "items": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "title": "Feedback Surface Ids",
+          "type": "object"
+        },
+        "maximum_feedback_reverse_fraction": {
+          "anyOf": [
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Maximum Feedback Reverse Fraction"
+        },
+        "constraint_evidence": {
+          "$ref": "#/$defs/BasisEvidence"
+        }
+      },
+      "required": [
+        "network",
+        "model_extent",
+        "inlet_node",
+        "air_branches",
+        "maximum_supply_relative_error",
+        "maximum_branch_fraction_error",
+        "constraint_evidence"
+      ],
+      "title": "NetworkDesignRequirement",
+      "type": "object"
+    },
+    "NetworkGas": {
+      "additionalProperties": false,
+      "properties": {
+        "gas_constant_J_kg_K": {
+          "exclusiveMinimum": 0,
+          "title": "Gas Constant J Kg K",
+          "type": "number"
+        },
+        "gamma": {
+          "exclusiveMinimum": 1,
+          "maximum": 1.67,
+          "title": "Gamma",
+          "type": "number"
+        },
+        "dynamic_viscosity_Pa_s": {
+          "exclusiveMinimum": 0,
+          "title": "Dynamic Viscosity Pa S",
+          "type": "number"
+        },
+        "temperature_range_K": {
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            }
+          ],
+          "title": "Temperature Range K",
+          "type": "array"
+        },
+        "evidence": {
+          "minLength": 1,
+          "title": "Evidence",
+          "type": "string"
+        }
+      },
+      "required": [
+        "gas_constant_J_kg_K",
+        "gamma",
+        "dynamic_viscosity_Pa_s",
+        "temperature_range_K",
+        "evidence"
+      ],
+      "title": "NetworkGas",
+      "type": "object"
+    },
+    "ObservablePolicy": {
+      "additionalProperties": false,
+      "properties": {
+        "transform": {
+          "enum": [
+            "linear_pressure",
+            "sqrt_pressure"
+          ],
+          "title": "Transform",
+          "type": "string"
+        },
+        "maximum_absolute_validation_error": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Maximum Absolute Validation Error"
+        },
+        "minimum_validation_conditions": {
+          "minimum": 1,
+          "title": "Minimum Validation Conditions",
+          "type": "integer"
+        },
+        "evidence": {
+          "minLength": 1,
+          "title": "Evidence",
+          "type": "string"
+        }
+      },
+      "required": [
+        "transform",
+        "maximum_absolute_validation_error",
+        "minimum_validation_conditions",
+        "evidence"
+      ],
+      "title": "ObservablePolicy",
+      "type": "object"
+    },
+    "OperatingPoint": {
+      "additionalProperties": false,
+      "properties": {
+        "point_id": {
+          "minLength": 1,
+          "title": "Point Id",
+          "type": "string"
+        },
+        "sector_count": {
+          "minimum": 1,
+          "title": "Sector Count",
+          "type": "integer"
+        },
+        "injectors_full": {
+          "minimum": 1,
+          "title": "Injectors Full",
+          "type": "integer"
+        },
+        "air_mass_flow_full_kg_s": {
+          "exclusiveMinimum": 0,
+          "title": "Air Mass Flow Full Kg S",
+          "type": "number"
+        },
+        "fuel_mass_flow_full_kg_s": {
+          "exclusiveMinimum": 0,
+          "title": "Fuel Mass Flow Full Kg S",
+          "type": "number"
+        },
+        "inlet_total_temperature_K": {
+          "exclusiveMinimum": 0,
+          "title": "Inlet Total Temperature K",
+          "type": "number"
+        },
+        "outlet_static_pressure_Pa": {
+          "exclusiveMinimum": 0,
+          "title": "Outlet Static Pressure Pa",
+          "type": "number"
+        },
+        "air_mass_fractions": {
+          "additionalProperties": {
+            "minimum": 0,
+            "type": "number"
+          },
+          "minProperties": 1,
+          "title": "Air Mass Fractions",
+          "type": "object"
+        },
+        "inlet_turbulent_k_m2_s2": {
+          "exclusiveMinimum": 0,
+          "title": "Inlet Turbulent K M2 S2",
+          "type": "number"
+        },
+        "inlet_turbulent_omega_s": {
+          "exclusiveMinimum": 0,
+          "title": "Inlet Turbulent Omega S",
+          "type": "number"
+        },
+        "boundary_mode": {
+          "const": "mass_flow_total_temperature",
+          "default": "mass_flow_total_temperature",
+          "title": "Boundary Mode",
+          "type": "string"
+        }
+      },
+      "required": [
+        "point_id",
+        "sector_count",
+        "injectors_full",
+        "air_mass_flow_full_kg_s",
+        "fuel_mass_flow_full_kg_s",
+        "inlet_total_temperature_K",
+        "outlet_static_pressure_Pa",
+        "air_mass_fractions",
+        "inlet_turbulent_k_m2_s2",
+        "inlet_turbulent_omega_s"
+      ],
+      "title": "OperatingPoint",
+      "type": "object"
+    },
+    "OrificeGroup": {
+      "additionalProperties": false,
+      "properties": {
+        "edge_id": {
+          "minLength": 1,
+          "title": "Edge Id",
+          "type": "string"
+        },
+        "from_node": {
+          "minLength": 1,
+          "title": "From Node",
+          "type": "string"
+        },
+        "to_node": {
+          "minLength": 1,
+          "title": "To Node",
+          "type": "string"
+        },
+        "total_area_m2": {
+          "description": "Geometric flow area, or CdA when area_basis is effective_cd_area.",
+          "exclusiveMinimum": 0,
+          "title": "Total Area M2",
+          "type": "number"
+        },
+        "area_basis": {
+          "default": "geometric",
+          "enum": [
+            "geometric",
+            "effective_cd_area"
+          ],
+          "title": "Area Basis",
+          "type": "string"
+        },
+        "hydraulic_diameter_m": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Required for geometric area. CdA alone cannot determine Reynolds even if Dh is supplied.",
+          "title": "Hydraulic Diameter M"
+        },
+        "discharge": {
+          "$ref": "#/$defs/DischargeCoefficient"
+        },
+        "geometry_evidence": {
+          "minLength": 1,
+          "title": "Geometry Evidence",
+          "type": "string"
+        }
+      },
+      "required": [
+        "edge_id",
+        "from_node",
+        "to_node",
+        "total_area_m2",
+        "discharge",
+        "geometry_evidence"
+      ],
+      "title": "OrificeGroup",
+      "type": "object"
+    },
+    "PathEndpoint": {
+      "additionalProperties": false,
+      "properties": {
+        "state_id": {
+          "minLength": 1,
+          "title": "State Id",
+          "type": "string"
+        },
+        "window_s": {
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            }
+          ],
+          "title": "Window S",
+          "type": "array"
+        },
+        "limits": {
+          "additionalProperties": {
+            "$ref": "#/$defs/EndpointLimit"
+          },
+          "title": "Limits",
+          "type": "object"
+        },
+        "performance_limits": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "$ref": "#/$defs/EndpointLimit"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Performance Limits"
+        }
+      },
+      "required": [
+        "state_id",
+        "window_s",
+        "limits"
+      ],
+      "title": "PathEndpoint",
+      "type": "object"
+    },
+    "PathKnot": {
+      "additionalProperties": false,
+      "properties": {
+        "time_s": {
+          "minimum": 0,
+          "title": "Time S",
+          "type": "number"
+        },
+        "injector_mass_flow_kg_s": {
+          "additionalProperties": {
+            "minimum": 0,
+            "type": "number"
+          },
+          "minProperties": 1,
+          "propertyNames": {
+            "minLength": 1
+          },
+          "title": "Injector Mass Flow Kg S",
+          "type": "object"
+        }
+      },
+      "required": [
+        "time_s",
+        "injector_mass_flow_kg_s"
+      ],
+      "title": "PathKnot",
+      "type": "object"
+    },
+    "PathReignition": {
+      "additionalProperties": false,
+      "properties": {
+        "pulses": {
+          "items": {
+            "$ref": "#/$defs/IgnitionPulse"
+          },
+          "maxItems": 8,
+          "minItems": 1,
+          "title": "Pulses",
+          "type": "array"
+        },
+        "maximum_energy_error_J": {
+          "exclusiveMinimum": 0,
+          "title": "Maximum Energy Error J",
+          "type": "number"
+        }
+      },
+      "required": [
+        "pulses",
+        "maximum_energy_error_J"
+      ],
+      "title": "PathReignition",
+      "type": "object"
+    },
+    "Plenum": {
+      "additionalProperties": false,
+      "properties": {
+        "node_id": {
+          "minLength": 1,
+          "title": "Node Id",
+          "type": "string"
+        },
+        "pressure_Pa": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pressure Pa"
+        },
+        "temperature_K": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Temperature K"
+        },
+        "heat_rate_W": {
+          "default": 0,
+          "title": "Heat Rate W",
+          "type": "number"
+        },
+        "evidence": {
+          "minLength": 1,
+          "title": "Evidence",
+          "type": "string"
+        }
+      },
+      "required": [
+        "node_id",
+        "evidence"
+      ],
+      "title": "Plenum",
+      "type": "object"
+    },
+    "PreparationBasis": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "hot-preparation-basis-v1",
+          "default": "hot-preparation-basis-v1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "flow_domain": {
+          "const": "hot",
+          "default": "hot",
+          "title": "Flow Domain",
+          "type": "string"
+        },
+        "regions": {
+          "items": {
+            "$ref": "#/$defs/ResolutionRegion"
+          },
+          "maxItems": 8,
+          "minItems": 1,
+          "title": "Regions",
+          "type": "array"
+        },
+        "wall": {
+          "$ref": "#/$defs/WallMeshBasis"
+        },
+        "spray_envelope_length_m": {
+          "exclusiveMinimum": 0,
+          "title": "Spray Envelope Length M",
+          "type": "number"
+        },
+        "spray_evidence": {
+          "$ref": "#/$defs/BasisEvidence"
+        },
+        "enforce_region_targets": {
+          "default": true,
+          "title": "Enforce Region Targets",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "regions",
+        "wall",
+        "spray_envelope_length_m",
+        "spray_evidence"
+      ],
+      "title": "PreparationBasis",
+      "type": "object"
+    },
+    "ReitzKHRTCoefficients": {
+      "additionalProperties": false,
+      "description": "Explicit OpenCFD 2312 coefficients; source defaults are not a calibration.",
+      "properties": {
+        "B0": {
+          "exclusiveMinimum": 0,
+          "title": "B0",
+          "type": "number"
+        },
+        "B1": {
+          "exclusiveMinimum": 0,
+          "title": "B1",
+          "type": "number"
+        },
+        "Ctau": {
+          "exclusiveMinimum": 0,
+          "title": "Ctau",
+          "type": "number"
+        },
+        "CRT": {
+          "exclusiveMinimum": 0,
+          "title": "Crt",
+          "type": "number"
+        },
+        "msLimit": {
+          "exclusiveMinimum": 0,
+          "title": "Mslimit",
+          "type": "number"
+        },
+        "WeberLimit": {
+          "exclusiveMinimum": 0,
+          "title": "Weberlimit",
+          "type": "number"
+        },
+        "source_evidence": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Source Evidence",
+          "type": "array"
+        }
+      },
+      "required": [
+        "B0",
+        "B1",
+        "Ctau",
+        "CRT",
+        "msLimit",
+        "WeberLimit",
+        "source_evidence"
+      ],
+      "title": "ReitzKHRTCoefficients",
+      "type": "object"
+    },
+    "ResolutionRegion": {
+      "additionalProperties": false,
+      "properties": {
+        "region_id": {
+          "minLength": 1,
+          "title": "Region Id",
+          "type": "string"
+        },
+        "purpose": {
+          "minLength": 1,
+          "title": "Purpose",
+          "type": "string"
+        },
+        "anchor": {
+          "enum": [
+            "injector",
+            "ignition",
+            "outlet",
+            "hole_row"
+          ],
+          "title": "Anchor",
+          "type": "string"
+        },
+        "feature_id": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Feature Id"
+        },
+        "offset_m": {
+          "default": [
+            0,
+            0,
+            0
+          ],
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Offset M",
+          "type": "array"
+        },
+        "half_extent_m": {
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            }
+          ],
+          "title": "Half Extent M",
+          "type": "array"
+        },
+        "max_cell_span_m": {
+          "exclusiveMinimum": 0,
+          "title": "Max Cell Span M",
+          "type": "number"
+        },
+        "evidence": {
+          "$ref": "#/$defs/BasisEvidence"
+        }
+      },
+      "required": [
+        "region_id",
+        "purpose",
+        "anchor",
+        "half_extent_m",
+        "max_cell_span_m",
+        "evidence"
+      ],
+      "title": "ResolutionRegion",
+      "type": "object"
+    },
+    "RuntimePath": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "hot-runtime-path-v1",
+          "default": "hot-runtime-path-v1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "path_id": {
+          "minLength": 1,
+          "title": "Path Id",
+          "type": "string"
+        },
+        "purpose": {
+          "enum": [
+            "same_fuel_staging",
+            "same_fuel_shutdown_restart"
+          ],
+          "title": "Purpose",
+          "type": "string"
+        },
+        "geometry_scope": {
+          "const": "annular_sector",
+          "title": "Geometry Scope",
+          "type": "string"
+        },
+        "control_basis": {
+          "const": "sector_injector_mass_flow_kg_s",
+          "title": "Control Basis",
+          "type": "string"
+        },
+        "knots": {
+          "items": {
+            "$ref": "#/$defs/PathKnot"
+          },
+          "maxItems": 100,
+          "minItems": 2,
+          "title": "Knots",
+          "type": "array"
+        },
+        "maximum_control_rate_kg_s2": {
+          "additionalProperties": {
+            "exclusiveMinimum": 0,
+            "type": "number"
+          },
+          "propertyNames": {
+            "minLength": 1
+          },
+          "title": "Maximum Control Rate Kg S2",
+          "type": "object"
+        },
+        "initial": {
+          "$ref": "#/$defs/PathEndpoint"
+        },
+        "final": {
+          "$ref": "#/$defs/PathEndpoint"
+        },
+        "endpoint_block_duration_s": {
+          "exclusiveMinimum": 0,
+          "title": "Endpoint Block Duration S",
+          "type": "number"
+        },
+        "endpoint_min_blocks": {
+          "minimum": 4,
+          "title": "Endpoint Min Blocks",
+          "type": "integer"
+        },
+        "pressure_sensor_injector_id": {
+          "minLength": 1,
+          "title": "Pressure Sensor Injector Id",
+          "type": "string"
+        },
+        "maximum_observation_gap_s": {
+          "exclusiveMinimum": 0,
+          "title": "Maximum Observation Gap S",
+          "type": "number"
+        },
+        "pressure_resolution_hz": {
+          "exclusiveMinimum": 0,
+          "title": "Pressure Resolution Hz",
+          "type": "number"
+        },
+        "minimum_pressure_cycles": {
+          "exclusiveMinimum": 0,
+          "title": "Minimum Pressure Cycles",
+          "type": "number"
+        },
+        "maximum_pressure_rms_Pa": {
+          "exclusiveMinimum": 0,
+          "title": "Maximum Pressure Rms Pa",
+          "type": "number"
+        },
+        "maximum_temperature_K": {
+          "exclusiveMinimum": 0,
+          "title": "Maximum Temperature K",
+          "type": "number"
+        },
+        "maximum_temperature_overshoot_K": {
+          "minimum": 0,
+          "title": "Maximum Temperature Overshoot K",
+          "type": "number"
+        },
+        "minimum_heat_release_W": {
+          "exclusiveMinimum": 0,
+          "title": "Minimum Heat Release W",
+          "type": "number"
+        },
+        "maximum_low_heat_duration_s": {
+          "minimum": 0,
+          "title": "Maximum Low Heat Duration S",
+          "type": "number"
+        },
+        "maximum_recovery_time_s": {
+          "exclusiveMinimum": 0,
+          "title": "Maximum Recovery Time S",
+          "type": "number"
+        },
+        "recovery_hold_s": {
+          "exclusiveMinimum": 0,
+          "title": "Recovery Hold S",
+          "type": "number"
+        },
+        "maximum_injection_mass_error_kg": {
+          "exclusiveMinimum": 0,
+          "title": "Maximum Injection Mass Error Kg",
+          "type": "number"
+        },
+        "basis_evidence": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Basis Evidence",
+          "type": "array"
+        },
+        "reignition": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PathReignition"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "path_id",
+        "purpose",
+        "geometry_scope",
+        "control_basis",
+        "knots",
+        "maximum_control_rate_kg_s2",
+        "initial",
+        "final",
+        "endpoint_block_duration_s",
+        "endpoint_min_blocks",
+        "pressure_sensor_injector_id",
+        "maximum_observation_gap_s",
+        "pressure_resolution_hz",
+        "minimum_pressure_cycles",
+        "maximum_pressure_rms_Pa",
+        "maximum_temperature_K",
+        "maximum_temperature_overshoot_K",
+        "minimum_heat_release_W",
+        "maximum_low_heat_duration_s",
+        "maximum_recovery_time_s",
+        "recovery_hold_s",
+        "maximum_injection_mass_error_kg",
+        "basis_evidence"
+      ],
+      "title": "RuntimePath",
+      "type": "object"
+    },
+    "SurfaceBoundary": {
+      "additionalProperties": false,
+      "properties": {
+        "fluid_temperature_K": {
+          "exclusiveMinimum": 0,
+          "title": "Fluid Temperature K",
+          "type": "number"
+        },
+        "convection_W_m2_K": {
+          "minimum": 0,
+          "title": "Convection W M2 K",
+          "type": "number"
+        },
+        "radiation_temperature_K": {
+          "exclusiveMinimum": 0,
+          "title": "Radiation Temperature K",
+          "type": "number"
+        },
+        "radiation_exchange_factor": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Radiation Exchange Factor",
+          "type": "number"
+        },
+        "evidence": {
+          "minLength": 1,
+          "title": "Evidence",
+          "type": "string"
+        },
+        "gas_radiation": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/GasRadiation"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Optional gas emissivity/absorptivity relation; replaces the gray model, so radiation_exchange_factor must be zero."
+        }
+      },
+      "required": [
+        "fluid_temperature_K",
+        "convection_W_m2_K",
+        "radiation_temperature_K",
+        "radiation_exchange_factor",
+        "evidence"
+      ],
+      "title": "SurfaceBoundary",
+      "type": "object"
+    },
+    "Target": {
+      "additionalProperties": false,
+      "properties": {
+        "unit": {
+          "minLength": 1,
+          "title": "Unit",
+          "type": "string"
+        },
+        "minimum": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Minimum"
+        },
+        "maximum": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Maximum"
+        }
+      },
+      "required": [
+        "unit"
+      ],
+      "title": "Target",
+      "type": "object"
+    },
+    "TargetBasis": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence": {
+          "$ref": "#/$defs/BasisEvidence"
+        },
+        "applicability": {
+          "enum": [
+            "model_comparison_only",
+            "diagnostic_only",
+            "unsupported"
+          ],
+          "title": "Applicability",
+          "type": "string"
+        },
+        "reason": {
+          "minLength": 1,
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "evidence",
+        "applicability",
+        "reason"
+      ],
+      "title": "TargetBasis",
+      "type": "object"
+    },
+    "ThermalLayer": {
+      "additionalProperties": false,
+      "properties": {
+        "material_id": {
+          "minLength": 1,
+          "title": "Material Id",
+          "type": "string"
+        },
+        "thickness_m": {
+          "exclusiveMinimum": 0,
+          "title": "Thickness M",
+          "type": "number"
+        },
+        "conductivity_W_m_K": {
+          "exclusiveMinimum": 0,
+          "title": "Conductivity W M K",
+          "type": "number"
+        },
+        "conductivity_temperature_range_K": {
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            }
+          ],
+          "title": "Conductivity Temperature Range K",
+          "type": "array"
+        },
+        "property_evidence": {
+          "minLength": 1,
+          "title": "Property Evidence",
+          "type": "string"
+        }
+      },
+      "required": [
+        "material_id",
+        "thickness_m",
+        "conductivity_W_m_K",
+        "conductivity_temperature_range_K",
+        "property_evidence"
+      ],
+      "title": "ThermalLayer",
+      "type": "object"
+    },
+    "ValidationObservation": {
+      "additionalProperties": false,
+      "properties": {
+        "dataset_id": {
+          "minLength": 1,
+          "title": "Dataset Id",
+          "type": "string"
+        },
+        "condition_id": {
+          "minLength": 1,
+          "title": "Condition Id",
+          "type": "string"
+        },
+        "role": {
+          "enum": [
+            "calibration",
+            "validation"
+          ],
+          "title": "Role",
+          "type": "string"
+        },
+        "conditions": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "minProperties": 1,
+          "title": "Conditions",
+          "type": "object"
+        },
+        "reference_value": {
+          "title": "Reference Value",
+          "type": "number"
+        },
+        "predicted_value": {
+          "title": "Predicted Value",
+          "type": "number"
+        },
+        "reference_absolute_uncertainty": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reference Absolute Uncertainty"
+        },
+        "uncertainty_definition": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Uncertainty Definition"
+        },
+        "source_reference": {
+          "minLength": 1,
+          "title": "Source Reference",
+          "type": "string"
+        },
+        "prediction_reference": {
+          "minLength": 1,
+          "title": "Prediction Reference",
+          "type": "string"
+        }
+      },
+      "required": [
+        "dataset_id",
+        "condition_id",
+        "role",
+        "conditions",
+        "reference_value",
+        "predicted_value",
+        "source_reference",
+        "prediction_reference"
+      ],
+      "title": "ValidationObservation",
+      "type": "object"
+    },
+    "ValidationScope": {
+      "additionalProperties": false,
+      "properties": {
+        "fuel_id": {
+          "minLength": 1,
+          "title": "Fuel Id",
+          "type": "string"
+        },
+        "mechanism_id": {
+          "minLength": 1,
+          "title": "Mechanism Id",
+          "type": "string"
+        },
+        "organization": {
+          "minLength": 1,
+          "title": "Organization",
+          "type": "string"
+        },
+        "outlet_static_pressure_range_Pa": {
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            }
+          ],
+          "title": "Outlet Static Pressure Range Pa",
+          "type": "array"
+        },
+        "inlet_total_temperature_range_K": {
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            }
+          ],
+          "title": "Inlet Total Temperature Range K",
+          "type": "array"
+        },
+        "fuel_air_mass_ratio_range": {
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            }
+          ],
+          "title": "Fuel Air Mass Ratio Range",
+          "type": "array"
+        },
+        "oxidizer_mass_fractions": {
+          "additionalProperties": {
+            "minimum": 0,
+            "type": "number"
+          },
+          "minProperties": 1,
+          "title": "Oxidizer Mass Fractions",
+          "type": "object"
+        },
+        "application_range_evidence": {
+          "minLength": 1,
+          "title": "Application Range Evidence",
+          "type": "string"
+        },
+        "models": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ModelSelection"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "geometry_source_artifact_id": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Geometry Source Artifact Id"
+        },
+        "geometry_parameters": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "type": "number"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Geometry Parameters"
+        },
+        "operating_point": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/OperatingPoint"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "injectors": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/Injector"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Injectors"
+        },
+        "thermal_boundary": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ExternalConvectionLayers"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "radiation_model": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/GreyP1"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "fuel_id",
+        "mechanism_id",
+        "organization",
+        "outlet_static_pressure_range_Pa",
+        "inlet_total_temperature_range_K",
+        "fuel_air_mass_ratio_range",
+        "oxidizer_mass_fractions",
+        "application_range_evidence"
+      ],
+      "title": "ValidationScope",
+      "type": "object"
+    },
+    "ValidationStudy": {
+      "additionalProperties": false,
+      "properties": {
+        "study_id": {
+          "minLength": 1,
+          "title": "Study Id",
+          "type": "string"
+        },
+        "level": {
+          "enum": [
+            "foundation",
+            "component",
+            "combustor"
+          ],
+          "title": "Level",
+          "type": "string"
+        },
+        "experiment_type": {
+          "enum": [
+            "reactor",
+            "laminar_flame",
+            "injector",
+            "burner",
+            "combustor"
+          ],
+          "title": "Experiment Type",
+          "type": "string"
+        },
+        "evidence_kind": {
+          "enum": [
+            "independent_measurement",
+            "numerical_comparison",
+            "analytic",
+            "synthetic"
+          ],
+          "title": "Evidence Kind",
+          "type": "string"
+        },
+        "output": {
+          "minLength": 1,
+          "title": "Output",
+          "type": "string"
+        },
+        "unit": {
+          "minLength": 1,
+          "title": "Unit",
+          "type": "string"
+        },
+        "observable_definition": {
+          "minLength": 1,
+          "title": "Observable Definition",
+          "type": "string"
+        },
+        "supports_outputs": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Supports Outputs",
+          "type": "array"
+        },
+        "scope": {
+          "$ref": "#/$defs/ValidationScope"
+        },
+        "observations": {
+          "items": {
+            "$ref": "#/$defs/ValidationObservation"
+          },
+          "minItems": 1,
+          "title": "Observations",
+          "type": "array"
+        },
+        "maximum_absolute_error": {
+          "exclusiveMinimum": 0,
+          "title": "Maximum Absolute Error",
+          "type": "number"
+        },
+        "minimum_independent_conditions": {
+          "minimum": 1,
+          "title": "Minimum Independent Conditions",
+          "type": "integer"
+        },
+        "acceptance_basis": {
+          "minLength": 1,
+          "title": "Acceptance Basis",
+          "type": "string"
+        }
+      },
+      "required": [
+        "study_id",
+        "level",
+        "experiment_type",
+        "evidence_kind",
+        "output",
+        "unit",
+        "observable_definition",
+        "supports_outputs",
+        "scope",
+        "observations",
+        "maximum_absolute_error",
+        "minimum_independent_conditions",
+        "acceptance_basis"
+      ],
+      "title": "ValidationStudy",
+      "type": "object"
+    },
+    "Variable": {
+      "additionalProperties": false,
+      "properties": {
+        "unit": {
+          "minLength": 1,
+          "title": "Unit",
+          "type": "string"
+        },
+        "minimum": {
+          "title": "Minimum",
+          "type": "number"
+        },
+        "maximum": {
+          "title": "Maximum",
+          "type": "number"
+        },
+        "integer": {
+          "default": false,
+          "title": "Integer",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "unit",
+        "minimum",
+        "maximum"
+      ],
+      "title": "Variable",
+      "type": "object"
+    },
+    "WallBalanceInput": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "plane-wall-balance-v1",
+          "default": "plane-wall-balance-v1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "area_m2": {
+          "exclusiveMinimum": 0,
+          "title": "Area M2",
+          "type": "number"
+        },
+        "layers": {
+          "description": "At least one layer is required for layered_conduction. Missing layers in isothermal mode do not establish material-property validity.",
+          "items": {
+            "$ref": "#/$defs/WallLayer"
+          },
+          "title": "Layers",
+          "type": "array"
+        },
+        "through_thickness_model": {
+          "default": "layered_conduction",
+          "description": "Isothermal means equal surface temperatures and zero applied through-thickness resistance; its evidence must be supplied explicitly.",
+          "enum": [
+            "layered_conduction",
+            "isothermal"
+          ],
+          "title": "Through Thickness Model",
+          "type": "string"
+        },
+        "isothermal_evidence": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Required for isothermal mode; explain the source or assumption supporting the equal-temperature approximation.",
+          "title": "Isothermal Evidence"
+        },
+        "hot": {
+          "$ref": "#/$defs/SurfaceBoundary"
+        },
+        "cold": {
+          "$ref": "#/$defs/SurfaceBoundary"
+        },
+        "coolant": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CoolantModel"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "coolant_flow_kg_s": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Coolant Flow Kg S"
+        },
+        "assumptions": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Assumptions",
+          "type": "array"
+        }
+      },
+      "required": [
+        "area_m2",
+        "hot",
+        "cold",
+        "assumptions"
+      ],
+      "title": "WallBalanceInput",
+      "type": "object"
+    },
+    "WallDesignRequirement": {
+      "additionalProperties": false,
+      "properties": {
+        "balance": {
+          "$ref": "#/$defs/WallBalanceInput"
+        },
+        "model_extent": {
+          "enum": [
+            "full_annulus",
+            "periodic_sector"
+          ],
+          "title": "Model Extent",
+          "type": "string"
+        },
+        "coolant_air_branch": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Coolant Air Branch"
+        },
+        "coolant_fraction_of_branch": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "maximum": 1,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Coolant Fraction Of Branch"
+        },
+        "coolant_network_edge": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Coolant Network Edge"
+        },
+        "maximum_hot_surface_temperature_K": {
+          "exclusiveMinimum": 0,
+          "title": "Maximum Hot Surface Temperature K",
+          "type": "number"
+        },
+        "temperature_limit_evidence": {
+          "$ref": "#/$defs/BasisEvidence"
+        },
+        "material_conditions": {
+          "items": {
+            "$ref": "#/$defs/MaterialServiceConditions"
+          },
+          "title": "Material Conditions",
+          "type": "array"
+        }
+      },
+      "required": [
+        "balance",
+        "model_extent",
+        "maximum_hot_surface_temperature_K",
+        "temperature_limit_evidence"
+      ],
+      "title": "WallDesignRequirement",
+      "type": "object"
+    },
+    "WallLayer": {
+      "additionalProperties": false,
+      "properties": {
+        "material": {
+          "minLength": 1,
+          "title": "Material",
+          "type": "string"
+        },
+        "thickness_m": {
+          "exclusiveMinimum": 0,
+          "title": "Thickness M",
+          "type": "number"
+        },
+        "conductivity_W_m_K": {
+          "exclusiveMinimum": 0,
+          "title": "Conductivity W M K",
+          "type": "number"
+        },
+        "evidence": {
+          "minLength": 1,
+          "title": "Evidence",
+          "type": "string"
+        },
+        "property_temperature_range_K": {
+          "anyOf": [
+            {
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "exclusiveMinimum": 0,
+                  "type": "number"
+                },
+                {
+                  "exclusiveMinimum": 0,
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Property Temperature Range K"
+        }
+      },
+      "required": [
+        "material",
+        "thickness_m",
+        "conductivity_W_m_K",
+        "evidence"
+      ],
+      "title": "WallLayer",
+      "type": "object"
+    },
+    "WallMeshBasis": {
+      "additionalProperties": false,
+      "properties": {
+        "treatment": {
+          "const": "sst_wall_functions",
+          "default": "sst_wall_functions",
+          "title": "Treatment",
+          "type": "string"
+        },
+        "target_y_plus": {
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            }
+          ],
+          "title": "Target Y Plus",
+          "type": "array"
+        },
+        "reference_velocity_m_s": {
+          "exclusiveMinimum": 0,
+          "title": "Reference Velocity M S",
+          "type": "number"
+        },
+        "kinematic_viscosity_m2_s": {
+          "exclusiveMinimum": 0,
+          "title": "Kinematic Viscosity M2 S",
+          "type": "number"
+        },
+        "skin_friction_coefficient_range": {
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            }
+          ],
+          "title": "Skin Friction Coefficient Range",
+          "type": "array"
+        },
+        "evidence": {
+          "$ref": "#/$defs/BasisEvidence"
+        }
+      },
+      "required": [
+        "target_y_plus",
+        "reference_velocity_m_s",
+        "kinematic_viscosity_m2_s",
+        "skin_friction_coefficient_range",
+        "evidence"
+      ],
+      "title": "WallMeshBasis",
+      "type": "object"
+    },
+    "ZoneBudget": {
+      "additionalProperties": false,
+      "properties": {
+        "allocation": {
+          "enum": [
+            "reference",
+            "model"
+          ],
+          "title": "Allocation",
+          "type": "string"
+        },
+        "entrainment": {
+          "additionalProperties": {
+            "maximum": 1,
+            "minimum": 0,
+            "type": "number"
+          },
+          "minProperties": 1,
+          "title": "Entrainment",
+          "type": "object"
+        },
+        "fuel_fraction": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Fuel Fraction",
+          "type": "number"
+        },
+        "evidence": {
+          "$ref": "#/$defs/BasisEvidence"
+        }
+      },
+      "required": [
+        "allocation",
+        "entrainment",
+        "fuel_fraction",
+        "evidence"
+      ],
+      "title": "ZoneBudget",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "hot-design-requirements-v1",
+      "default": "hot-design-requirements-v1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "flow_domain": {
+      "const": "hot",
+      "default": "hot",
+      "title": "Flow Domain",
+      "type": "string"
+    },
+    "objective": {
+      "minLength": 1,
+      "title": "Objective",
+      "type": "string"
+    },
+    "operating_point": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/OperatingPoint"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "fuel": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/FuelDefinition"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "injectors": {
+      "items": {
+        "$ref": "#/$defs/Injector"
+      },
+      "title": "Injectors",
+      "type": "array"
+    },
+    "geometry": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/GeometryImport"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "models": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ModelSelection"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "run_plan": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/HotRunPlan"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "targets": {
+      "additionalProperties": {
+        "$ref": "#/$defs/Target"
+      },
+      "title": "Targets",
+      "type": "object"
+    },
+    "variables": {
+      "additionalProperties": {
+        "$ref": "#/$defs/Variable"
+      },
+      "title": "Variables",
+      "type": "object"
+    },
+    "max_candidates": {
+      "default": 1,
+      "maximum": 20,
+      "minimum": 1,
+      "title": "Max Candidates",
+      "type": "integer"
+    },
+    "max_stage_repairs_per_candidate": {
+      "default": 1,
+      "maximum": 3,
+      "minimum": 0,
+      "title": "Max Stage Repairs Per Candidate",
+      "type": "integer"
+    },
+    "unresolved": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "title": "Unresolved",
+      "type": "array"
+    },
+    "engineering_basis": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/EngineeringBasis"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "preparation_basis": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/PreparationBasis"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "injector_calibrations": {
+      "items": {
+        "$ref": "#/$defs/InjectorCalibrationBinding"
+      },
+      "title": "Injector Calibrations",
+      "type": "array"
+    },
+    "model_capability": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ModelCapabilityRequest"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "runtime_path": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/RuntimePath"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "thermal_boundary": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ExternalConvectionLayers"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "radiation_model": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/GreyP1"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    }
+  },
+  "required": [
+    "objective"
+  ],
+  "title": "HotDesignRequirements",
+  "type": "object"
+}

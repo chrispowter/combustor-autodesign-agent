@@ -1,0 +1,27 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "task_id": {
+      "minLength": 1,
+      "title": "Task Id",
+      "type": "string"
+    },
+    "iteration": {
+      "minimum": 1,
+      "title": "Iteration",
+      "type": "integer"
+    },
+    "flow_domain": {
+      "const": "hot",
+      "default": "hot",
+      "title": "Flow Domain",
+      "type": "string"
+    }
+  },
+  "required": [
+    "task_id",
+    "iteration"
+  ],
+  "title": "HotToolRequest",
+  "type": "object"
+}

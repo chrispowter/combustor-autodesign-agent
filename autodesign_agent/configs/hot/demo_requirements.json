@@ -1,0 +1,166 @@
+{
+  "schema_version": "hot-design-requirements-v1",
+  "flow_domain": "hot",
+  "objective": "SYNTHETIC SOFTWARE DEMO ONLY: exercise hot A1-A8 routing; no CAD, CFD or physical validation",
+  "operating_point": {
+    "point_id": "test",
+    "sector_count": 8,
+    "injectors_full": 8,
+    "air_mass_flow_full_kg_s": 8.0,
+    "fuel_mass_flow_full_kg_s": 0.8,
+    "inlet_total_temperature_K": 600.0,
+    "outlet_static_pressure_Pa": 100000.0,
+    "air_mass_fractions": {
+      "O2": 0.23,
+      "N2": 0.77
+    },
+    "inlet_turbulent_k_m2_s2": 1.0,
+    "inlet_turbulent_omega_s": 10.0,
+    "boundary_mode": "mass_flow_total_temperature"
+  },
+  "fuel": {
+    "fuel_id": "synthetic",
+    "liquid_species": "test",
+    "gas_species": "F",
+    "mechanism_id": "test",
+    "chemistry_file": "chemistry_file.synthetic",
+    "thermo_file": "thermo_file.synthetic",
+    "transport_file": "transport_file.synthetic",
+    "liquid_properties_file": "liquid_properties_file.synthetic",
+    "lower_heating_value_J_kg": 1000000.0,
+    "elemental_mass_fractions": {
+      "C": 0.8,
+      "H": 0.2
+    },
+    "temperature_range_K": [
+      250.0,
+      4000.0
+    ],
+    "pressure_range_Pa": [
+      10000.0,
+      10000000.0
+    ],
+    "applicability_evidence": [
+      "synthetic fixture only"
+    ]
+  },
+  "injectors": [
+    {
+      "injector_id": "nozzle1",
+      "geometry_feature_id": "nozzle",
+      "position_m": [
+        0.0,
+        0.0,
+        0.01
+      ],
+      "direction": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "mass_fraction": 1.0,
+      "velocity_m_s": 10.0,
+      "temperature_K": 300.0,
+      "cone_half_angle_deg": 30.0,
+      "parcels_per_second": 100.0,
+      "outer_diameter_m": null,
+      "inner_diameter_m": 0.0,
+      "axial_offset_from_nozzle_m": null,
+      "distribution": {
+        "diameters_m": [
+          1e-05,
+          2e-05
+        ],
+        "fractions": [
+          0.5,
+          0.5
+        ],
+        "basis": "number"
+      }
+    }
+  ],
+  "geometry": {
+    "source_artifact_id": "geo-original",
+    "revision": "r1",
+    "geometry_file": "geometry.synthetic",
+    "unit": "m",
+    "configuration": "annular_sector",
+    "sector_count": 8,
+    "parameter_values": {
+      "primary_diameter": 0.01
+    },
+    "feature_ids": [
+      "nozzle"
+    ],
+    "annular_blueprint_file": null,
+    "parameter_paths": {},
+    "geometry_evidence_file": null
+  },
+  "models": {
+    "solver": "sprayFoam",
+    "distribution": "OpenCFD",
+    "version": "2312",
+    "turbulence": "kOmegaSST",
+    "combustion": "PaSR",
+    "wall": "adiabatic",
+    "radiation": "none",
+    "atomization": "prescribed_distribution",
+    "breakup": "none",
+    "wall_interaction": "rebound",
+    "energy_basis": "total_with_formation",
+    "model_recipe_id": "test-v1",
+    "limitations": [
+      "adiabatic synthetic model; no real CFD acceptance"
+    ]
+  },
+  "run_plan": {
+    "schema_version": "hot-run-plan-v1",
+    "flow_domain": "hot",
+    "nonreacting_end_s": 1.0,
+    "evaporation_end_s": 2.0,
+    "ignition_end_s": 3.0,
+    "development_end_s": 4.0,
+    "end_time_s": 10.0,
+    "ignition_energy_J": 10.0,
+    "ignition_region": "igniter",
+    "max_wall_seconds": 60.0,
+    "max_steps": 10000,
+    "initial_delta_t_s": 0.001,
+    "min_delta_t_s": 1e-06,
+    "max_delta_t_s": 0.01,
+    "max_courant": 1.0,
+    "sample_interval_s": 0.1,
+    "minimum_sample_duration_s": 4.0,
+    "block_duration_s": 1.0,
+    "min_blocks": 4,
+    "minimum_heat_release_W": 1.0,
+    "mass_relative_tolerance": 0.01,
+    "element_relative_tolerance": 0.01,
+    "energy_relative_tolerance": 0.01,
+    "metric_tolerances": {
+      "Tt_out": {
+        "unit": "K",
+        "absolute_uncertainty": 2.0,
+        "absolute_drift": 2.0
+      }
+    }
+  },
+  "targets": {
+    "Tt_out": {
+      "unit": "K",
+      "minimum": 900.0,
+      "maximum": 1100.0
+    }
+  },
+  "variables": {
+    "primary_diameter": {
+      "unit": "m",
+      "minimum": 0.005,
+      "maximum": 0.02,
+      "integer": false
+    }
+  },
+  "max_candidates": 2,
+  "max_stage_repairs_per_candidate": 1,
+  "unresolved": []
+}

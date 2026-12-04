@@ -12,12 +12,15 @@
 
 [查看命令行运行结果摘要](examples/synthetic-run.json)
 
-在项目源码根目录，用已配置的 Python 3.12 项目环境运行。首次运行使用新的输出目录，恢复时沿用原目录和任务 ID。
+本仓库提供运行该演示所需的 Harness、合成算例与阶段检查代码。在仓库根目录，使用 Python 3.12 环境执行以下命令。
 
 ```bash
-python -X utf8 -m autodesign_agent.hot_design.cli demo --runtime outputs/github-demo --task-id github-demo
-python -X utf8 -m autodesign_agent.hot_design.cli demo --runtime outputs/github-demo --task-id github-demo --resume
+python -m pip install -r requirements-demo.txt
+python -X utf8 -m autodesign_agent.hot_design.demo_cli
+python -X utf8 -m autodesign_agent.hot_design.demo_cli --resume
 ```
+
+默认将结果写入 `outputs/github-demo`。需要独立运行第二次演示时，用 `--runtime` 指定一个新目录，并在恢复时沿用同一目录。
 
 ## 工作流
 
