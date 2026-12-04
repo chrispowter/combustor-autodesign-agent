@@ -4,7 +4,15 @@
 
 **MAIN** 负责阶段路由与评审，LLM 可以参与规划和评审。**Harness** 负责执行、状态持久化和恢复，阶段验收依据专业数值工具的结果和程序校核。
 
-![燃烧室 AutoDesign Agent 总体架构，包含 MAIN、Harness、A1 至 A8、专业工具与产物记录](assets/architecture.png)
+## 实算案例 · 环形燃烧室冷态改型
+
+这个案例采用 **15° 周期扇区**，保留内外环供气通道、双级旋流头部、主燃孔、掺混孔和斜向冷却孔。在同一等温冷态工况下，任务只将内外两排主燃孔的直径从 **10.175 mm** 调到 **10.68375 mm**，其余 38 项 A2 输出保持固定。
+
+改型触发了新的 CAD、约 **387 万单元**的网格和 CFD 求解。两版均在第 **2,670 次 SIMPLE 外迭代**按联合判据正常写盘，18 个完整孔道的收支检查全部通过。主燃支路占入口流量的比例从 **44.47%** 升至 **47.82%**，增加 **3.36 个百分点**。结果对应同一低速等温工况下的单网格对照。
+
+![改型后的环形燃烧室扇区，显示 CAD 中的内外壁、旋流头部和孔道](examples/annular-cold/geometry.png)
+
+[查看改型过程、四路分流及计算图](examples/annular-cold/README.md)
 
 ## 合成演示
 
@@ -23,6 +31,8 @@ python -X utf8 -m autodesign_agent.hot_design.demo_cli --resume
 默认将结果写入 `outputs/github-demo`。需要独立运行第二次演示时，用 `--runtime` 指定一个新目录，并在恢复时沿用同一目录。
 
 ## 工作流
+
+![燃烧室 AutoDesign Agent 总体架构，包含 MAIN、Harness、A1 至 A8、专业工具与产物记录](assets/architecture.png)
 
 | 阶段 | 职责 |
 | --- | --- |

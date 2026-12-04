@@ -1,0 +1,92 @@
+{
+  "case": "Controlled primary-hole change in an annular combustor",
+  "scope": "Completed steady isothermal laminar cold-flow trial on one checked mesh per geometry.",
+  "workflow_completed": true,
+  "operating_point": {
+    "sector_angle_deg": 15.0,
+    "inlet_velocity_m_s": 0.001,
+    "kinematic_viscosity_m2_s": 1.5e-05,
+    "density_kg_m3": 1.2,
+    "solver": "simpleFoam",
+    "parallel_ranks": 4
+  },
+  "primary_hole_diameter_mm": {
+    "baseline": 10.175,
+    "variant": 10.68375
+  },
+  "case_evidence": {
+    "baseline": {
+      "cells": 3829724,
+      "native_mesh_checks_passed": true,
+      "periodic_ami_passed": true,
+      "max_nonorthogonality_deg": 75.4181124719,
+      "recipe_nonorthogonality_target_deg": 65,
+      "saved_iteration": 2670,
+      "outlet_history_window_iterations": 30,
+      "whole_passage_budgets_passed": 18,
+      "max_global_flux_imbalance_fraction": 4.2379180452492734e-09
+    },
+    "variant": {
+      "cells": 3866744,
+      "native_mesh_checks_passed": true,
+      "periodic_ami_passed": true,
+      "max_nonorthogonality_deg": 73.6638647387,
+      "recipe_nonorthogonality_target_deg": 65.0,
+      "saved_iteration": 2670,
+      "outlet_history_window_iterations": 30,
+      "whole_passage_budgets_passed": 18,
+      "max_global_flux_imbalance_fraction": 4.569168666237462e-09
+    }
+  },
+  "comparison": [
+    {
+      "metric": "head_inlet_percent",
+      "baseline": 9.040356836703687,
+      "variant": 8.637904727577338,
+      "difference": -0.4024521091263491,
+      "relative_change_percent": -4.451728138566398,
+      "unit": "% of inlet (difference in percentage points)"
+    },
+    {
+      "metric": "primary_inlet_percent",
+      "baseline": 44.467978262987465,
+      "variant": 47.82314111197836,
+      "difference": 3.3551628489908936,
+      "relative_change_percent": 7.54512118618969,
+      "unit": "% of inlet (difference in percentage points)"
+    },
+    {
+      "metric": "dilution_inlet_percent",
+      "baseline": 46.44198488210713,
+      "variant": 43.49223062093477,
+      "difference": -2.949754261172359,
+      "relative_change_percent": -6.351481894368432,
+      "unit": "% of inlet (difference in percentage points)"
+    },
+    {
+      "metric": "cooling_inlet_percent",
+      "baseline": 0.049680916985447,
+      "variant": 0.0467244773914892,
+      "difference": -0.002956439593957798,
+      "relative_change_percent": -5.9508555263257845,
+      "unit": "% of inlet (difference in percentage points)"
+    },
+    {
+      "metric": "static_pressure_difference_pa",
+      "baseline": 0.001071580133568324,
+      "variant": 0.00102341742506486,
+      "difference": -4.8162708503464045e-05,
+      "relative_change_percent": -4.494550336901443,
+      "unit": "Pa"
+    },
+    {
+      "metric": "outlet_speed_cov",
+      "baseline": 0.5547140151403399,
+      "variant": 0.53899049371514,
+      "difference": -0.01572352142519995,
+      "relative_change_percent": -2.8345275215773977,
+      "unit": "1"
+    }
+  ],
+  "verification": "Current convergence assessment and branch reporting from archived histories and control-volume budgets."
+}
