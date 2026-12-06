@@ -15,7 +15,7 @@ AutoDesign Agent is a multi-agent research prototype for gas turbine combustor d
 | Design stage | What the agent does | What it records |
 | --- | --- | --- |
 | A1–A2 · Planning and preliminary design | Identifies operating points, targets and constraints. Uses 0D and 1D calculations to set design parameters. | Task plan, parameter values and the basis for choosing them |
-| A3–A6 · Geometry and simulation | Builds the CAD model and mesh, runs OpenFOAM and checks convergence, conservation and design metrics. | Geometry and mesh versions, solver output and evaluation results |
+| A3–A6 · Geometry and simulation | Builds the CAD model and mesh, runs OpenFOAM® and checks convergence, conservation and design metrics. | Geometry and mesh versions, solver output and evaluation results |
 | A7–A8 · Selection and retrospective | Compares candidates across the required operating points and explains why a design was selected or returned for revision. | Candidate comparisons, a decision for each operating point and a retrospective |
 
 MAIN first checks whether the numerical results are reliable enough to assess the design. A numerically invalid run goes to diagnostics. An operating point with insufficient evidence stays *unknown*. If a reliable result misses its target, the agent can propose a revision within the allowed parameter ranges and candidate budget. A candidate is feasible only when it passes every required operating point.
@@ -74,3 +74,7 @@ To start an independent run, pass a new directory with `--runtime` and use that 
 ## Verification
 
 The prototype’s closeout record lists **480 passing software tests**. In a separate offline replay, the Harness recomputed diagnostic metrics for an archived DLR combustion case and reproduced the original decision to reject the run on numerical grounds.
+
+## Copyright
+
+© 2026. The respective rights holders retain copyright in the project’s original material. No open-source license has been granted for that material. [Copyright and third-party notices](COPYRIGHT.md#english)
