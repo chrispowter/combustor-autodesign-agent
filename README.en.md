@@ -10,18 +10,7 @@ AutoDesign Agent is a multi-agent research prototype for gas turbine combustor d
 
 **The coordinating agent (MAIN) decides what to do next. The Harness runs the tools and saves the task state.** A language model can help MAIN plan and review the work. Engineering tools produce the numerical results. The Harness checks each stage’s inputs and keeps its outputs, logs and review decisions together so the next stage, or a resumed run, can use them.
 
-```mermaid
-flowchart TD
-    inputs["Design targets, operating conditions and constraints"] --> main["MAIN · Plan and review"]
-    main -->|Dispatch a stage| harness["Harness · Check inputs, run tools and save state"]
-    harness --> design["A1–A2 · Plan and size the design"]
-    harness --> compute["A3–A6 · Build CAD, mesh, solve and evaluate"]
-    harness --> compare["A7–A8 · Compare candidates and record findings"]
-    design --> record["Stage outputs, tool logs and checks"]
-    compute --> record
-    compare --> record
-    record -->|Review evidence| main
-```
+![Combustor AutoDesign Agent architecture, showing the coordinating agent, execution harness, eight specialist agents, domain tools and numerical checks](assets/architecture.en.png)
 
 | Design stage | What the agent does | What it records |
 | --- | --- | --- |
@@ -35,6 +24,8 @@ MAIN first checks whether the numerical results are reliable enough to assess th
 <summary>How the agent retrieves design evidence</summary>
 
 The retrieval interface organizes engineering references into concepts, formulas, methods and cases. Each entry retains its source so the agent can trace the basis for a parameter choice or a review decision.
+
+![Combustor design knowledge tree. Roots represent source materials, branches represent engineering topics, and leaf cards hold traceable concepts, formulas, methods and cases.](assets/knowledge-organization.en.png)
 
 </details>
 
