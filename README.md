@@ -39,7 +39,7 @@ Agent 固定其余 38 项设计输出和入口工况，按新孔径重建 CAD �
 
 在这一工况下，两版各用一档网格。主燃支路占入口流量由 **44.47% 升至 47.82%**，增加 **3.36 个百分点**。掺混支路由 **46.44% 降至 43.49%**，是四组支路中降幅最大的一组。
 
-[查看孔径改动、四路分流、收敛曲线和网格检查](examples/annular-cold/README.md)
+[完整案例](examples/annular-cold/README.md) · [分流、压差和网格检查数据（JSON）](examples/annular-cold/results.json)
 
 ## 快速开始
 
@@ -63,7 +63,13 @@ python -X utf8 -m autodesign_agent.hot_design.demo_cli
 }
 ```
 
-结果和产物保存在 `outputs/github-demo`。用同一目录恢复，结构化输出与产物台账保持一致。
+演示将记录写入 `outputs/github-demo/hot/`。可以打开以下文件查看 Agent 的决策过程。
+
+- `traces/github-demo.trace.jsonl` 记录阶段路由、工具调用和评审。
+- `artifacts/github-demo.artifacts.jsonl` 列出各阶段保存的产物。
+- `memory/retrospectives/github-demo/` 保存 A8 复盘的证据和评审记录。
+
+恢复同一任务时，演示返回相同的结构化结果，并复用已有产物记录。
 
 ```bash
 python -X utf8 -m autodesign_agent.hot_design.demo_cli --resume

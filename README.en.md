@@ -39,7 +39,7 @@ The agent held the other 38 design outputs and the inlet condition fixed, then r
 
 At this operating point, with one mesh per geometry, the primary holes’ share of inlet flow rose from **44.47% to 47.82%**, a gain of **3.36 percentage points**. The dilution holes’ share fell from **46.44% to 43.49%**, the largest decrease among the four flow paths.
 
-[Read the case study, including mesh checks, all four flow paths and convergence histories](examples/annular-cold/README.en.md)
+[Full case study](examples/annular-cold/README.en.md) · [Flow split, pressure difference and mesh checks (JSON)](examples/annular-cold/results.json)
 
 ## Quick start
 
@@ -63,7 +63,13 @@ python -X utf8 -m autodesign_agent.hot_design.demo_cli
 }
 ```
 
-The demo writes results and artifacts to `outputs/github-demo`. Resuming the same task returns the same structured result and reuses the existing artifact records.
+The demo writes its records to `outputs/github-demo/hot/`. Open these paths to inspect how the agent reached its decisions.
+
+- `traces/github-demo.trace.jsonl` records stage routing, tool calls and reviews.
+- `artifacts/github-demo.artifacts.jsonl` lists the artifacts saved at each stage.
+- `memory/retrospectives/github-demo/` contains the evidence and review records for the A8 retrospective.
+
+Resuming the same task returns the same structured result and reuses the existing artifact records.
 
 ```bash
 python -X utf8 -m autodesign_agent.hot_design.demo_cli --resume
