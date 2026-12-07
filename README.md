@@ -77,4 +77,4 @@ python -X utf8 -m autodesign_agent.hot_design.demo_cli --resume
 
 ## 版权
 
-© 2026。项目原创内容的著作权归各自权利人所有，当前未授予开源许可。[版权与第三方署名](COPYRIGHT.md#中文)
+© 2026 chrispowter。对其享有著作权的项目原创内容保留所有权利。当前未授予项目级开源许可。[版权与第三方署名](COPYRIGHT.md#中文)

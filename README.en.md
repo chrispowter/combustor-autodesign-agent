@@ -77,4 +77,4 @@ The prototype’s closeout record lists **480 passing software tests**. In a sep
 
 ## Copyright
 
-© 2026. The respective rights holders retain copyright in the project’s original material. No open-source license has been granted for that material. [Copyright and third-party notices](COPYRIGHT.md#english)
+© 2026 chrispowter. All rights reserved in the original project material for which chrispowter holds copyright. No project-wide open-source license has been granted. [Copyright and third-party notices](COPYRIGHT.md#english)
