@@ -1,3 +1,39 @@
 .venv/
 __pycache__/
 outputs/
+
+# Local environment and service credentials
+.env
+.env.*
+.envrc
+.netrc
+_netrc
+.git-credentials
+.aws/
+.ssh/
+credentials.json
+credentials.*.json
+credentials-*.json
+client_secret*.json
+service-account*.json
+service_account*.json
+secrets.json
+secrets.*.json
+!/autodesign_agent/schemas/*.schema.json
+
+# Private keys and certificate bundles
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa
+id_ecdsa
+id_ed25519
+
+# Local research data and release-history backups
+/autodesign_agent/reference_library/
+/autodesign_agent/runtime/
+/专家知识/
+/待入库/
+*.knowledge.local.json
+*.bundle
