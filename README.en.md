@@ -46,8 +46,8 @@ At this operating point, with one mesh per geometry, the primary holes’ share 
 Run the bundled synthetic demo to see how the agent compares two candidates, records its choice and resumes a task. It uses rule-based review and runs locally with Python 3.12. No API key or OpenFOAM installation is required.
 
 ```bash
-git clone https://github.com/chrispowter/combustor-agent.git
-cd combustor-agent
+git clone https://github.com/chrispowter/combustor-autodesign-agent.git
+cd combustor-autodesign-agent
 python -m pip install -r requirements-demo.txt
 python -X utf8 -m autodesign_agent.hot_design.demo_cli
 ```

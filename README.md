@@ -46,8 +46,8 @@ Agent 固定其余 38 项设计输出和入口工况，按新孔径重建 CAD �
 想看 Agent 怎样选择方案、保存记录和恢复任务，可以运行仓库自带的双候选合成演示。演示使用规则评审，在本地即可完成，无需 API 密钥或 OpenFOAM。以下命令适用于 Python 3.12 环境。
 
 ```bash
-git clone https://github.com/chrispowter/combustor-agent.git
-cd combustor-agent
+git clone https://github.com/chrispowter/combustor-autodesign-agent.git
+cd combustor-autodesign-agent
 python -m pip install -r requirements-demo.txt
 python -X utf8 -m autodesign_agent.hot_design.demo_cli
 ```
